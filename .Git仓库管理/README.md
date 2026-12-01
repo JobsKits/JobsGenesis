@@ -32,6 +32,8 @@
 
 [**MacOS**](https://www.apple.com/macos/) 和 [**Windows**](https://www.microsoft.com/windows) 共用 [**PySide6**](https://doc.qt.io/qtforpython-6/) 源码，分别使用本平台构建入口。源代码、构建入口和当前产物随本目录对应交付；实际验证与待核范围见 [资产盘点](../项目相关报告/Git父子仓管理-界面资产盘点.md)。
 
+本目录仅保留可追溯的源码、构建入口与产物，使用以点号开头的隐藏目录名；日常打开面板只需双击父仓根目录可见的 MacOS 或 Windows 启动器。
+
 ## 一、<span id="launch">打开面板</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - MacOS：双击根目录 [【MacOS】🧩Git仓库管理.command](../【MacOS】🧩Git仓库管理.command)。
@@ -85,7 +87,7 @@
 ## 五、<span id="source">源码与目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ```text
-Git仓库管理/
+.Git仓库管理/
 ├── README.md
 ├── JobsGitManager/
 │   ├── pyproject.toml
@@ -103,8 +105,7 @@ Git仓库管理/
 ├── 【MacOS】📦生成dmg.command/ # 本端构建入口与说明
 ├── 【Windows】📦生成exe.bat/   # 本端构建入口与说明
 ├── dist/                      # MacOS/、WindowsOS/内按构建时间分组
-├── latest-macos.json          # MacOS最新成功产物的相对路径
-└── legacy/                    # 旧三脚本和说明的压缩快照
+└── latest-macos.json          # MacOS最新成功产物的相对路径
 ```
 
 `latest-windows.json` 只有 Windows 真实产物构建成功后才生成，不创建指向不存在 EXE 的快捷入口。本目录由父仓管理，没有新建独立 Git 仓库或新增子模块。
@@ -159,7 +160,7 @@ py -3.13 -m venv .venv
 | 更新 gitmodules | 补齐 .gitmodules | 同时发现普通分类目录下独立子仓；保留已有配置，新增配置留工作区审阅 |
 | 清理缓存与构建产物 | 现有双端系统扩展 | 本仓入口与失效旧测试移除；GUI不重复集成 |
 
-旧三份完整源码与旧根 README 在 [legacy/](./legacy/README.md) 中归档，可按 SHA-256 核验；它们不参与新 GUI 运行。用户已明确指定将同一标准接入本仓子模块 `JobsConfigOS`；该子仓的源码、成品和验证由其自身管理。其它父子嵌套仓库仍等待用户点名，先盘点差异再接入，不自动批量改造。
+本仓以当前 GUI 作为唯一 Git 管理入口，旧根终端入口已移除且不保留可运行后端。用户已明确指定将同一标准接入本仓子模块 `JobsConfigOS`；该子仓的源码、成品和验证由其自身管理。其它父子嵌套仓库仍等待用户点名，先盘点差异再接入，不自动批量改造。
 
 ## 九、<span id="validation">验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

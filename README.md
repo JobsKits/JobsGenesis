@@ -47,7 +47,7 @@ JobsGenesis 是 Jobs 自维护的开发与系统工具集合，覆盖 Git 子模
 
 ```ini
 [submodule "SourceTree.command"]
-    path = SourceTree.command
+    path = JobsCommand@SourceTree
     url = ../SourceTree.sh.git
     branch = main
 ```
@@ -62,11 +62,11 @@ JobsGenesis 是 Jobs 自维护的开发与系统工具集合，覆盖 Git 子模
 
 <strong id="markdown-toc-sync">文档目录过滤器</strong>
 
-本地编辑保留 `[toc]`，现有 [**Git**](https://git-scm.com/) 过滤器按精确清单转换已登记文档。需要配置或修复时使用[独立目录配置工具](./JobsConfigOS/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/README.md)。Git 管理面板不安装全局过滤器或其它开发环境；旧下载入口的可选安装、传输重试、自动提交等行为已归[历史说明](./Git仓库管理/legacy/旧版Git脚本说明.md)。
+本地编辑保留 `[toc]`，现有 [**Git**](https://git-scm.com/) 过滤器按精确清单转换已登记文档。需要配置或修复时使用[独立目录配置工具](./JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/README.md)。Git 管理面板不安装全局过滤器或其它开发环境。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与交互约定 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- 本仓 Git 配置统一在 [Python 管理面板](./Git仓库管理/README.md) 操作；根目录仅保留 MacOS / Windows 相对路径启动入口。
+- 本仓 Git 配置统一在[隐藏源码目录中的 Python 管理面板](./.Git仓库管理/README.md)操作；根目录仅保留 MacOS / Windows 相对路径启动入口。
 - GUI 启动只读取仓库状态；选择子仓和功能、预览计划，再明确确认才写入。下载可能联网，对齐指针会修改所选 gitlink 的暂存区。
 - 日志显示实际执行结果；取消不会撤销已完成步骤。源码与本机产物、另一端待验状态见[资产盘点](./项目相关报告/Git父子仓管理-界面资产盘点.md)。
 - 各子仓原有脚本继续遵循自己的内置自述、确认与依赖规则；本面板不替代其独立功能。
@@ -77,20 +77,20 @@ JobsGenesis 是 Jobs 自维护的开发与系统工具集合，覆盖 Git 子模
 | --- | --- | --- |
 | [Flutter](./JobsCommand@Flutter/README.md) | SDK / FVM 环境、项目创建与依赖、Android / iOS / 鸿蒙构建、资源与工程辅助 | 按 macOS / Windows 和功能分类选择脚本 |
 | [Git 工具](./JobsCommand@Gits/README.md) | 仓库下载、子模块登记与关联、历史与分支操作、远端地址及附件处理 | 对应功能目录内的脚本 |
-| [通用工具](./JobsCommand@Others/README.md) | 文件统计、搜索替换、权限与应用运行、时间戳、截图、键盘记录、计划任务 | `MacOS/` 内各独立功能包 |
+| [通用工具](./JobsCommand@Others/README.md) | 文件统计、搜索替换、权限与应用运行、时间戳、截图、键盘记录、计划任务 | `Others@MacOS/` 内各独立功能包 |
 | [iOS](./JobsCommand@iOS/README.md) | CocoaPods 安装 / 源 / 发布、工程分析、模拟器、图标、打包及重签名 | CocoaPods、配置、其它和打包分类目录 |
 | [系统与开发配置](./JobsConfigOS/README.md) | 新系统初始化、终端命令、编辑器、代码片段、快捷键与 AI 工具配置 | 新系统入口或各配置子仓独立入口 |
 | [Python 桌面工具](./JobsPythonTools.py/README.md) | 用量 / 流量 / 系统监控、账号工具、Mock、远程主机、局域网文件服务与 IPA 工具 | 各工具运行或平台打包入口 |
-| [Shell 工具](./JobsSh.sh/README.md) | Shell 环境、开发工具安装及数据库等本机维护操作 | 平台目录内对应功能入口 |
+| [Shell 工具](./JobsCommand@Sh/README.md) | Shell 环境、开发工具安装及数据库等本机维护操作 | 平台目录内对应功能入口 |
 | [macOS Finder 扩展](./OS@Extension/MacOS@Extension/README.md) | 文件与路径操作、编辑器 / 终端启动、Git 与 Flutter 工作流、模拟器与代码地图 | 总安装器或独立功能目录的安装 / 卸载入口 |
 | [Windows 右键扩展](./OS@Extension/WindowsOS@Extension/README.md) | 资源管理器右键、项目运行与构建、SDK 管理、编辑器 / 终端和 Git 工具 | 总菜单或独立包的安装 / 卸载入口 |
-| [Sourcetree 动作](./SourceTree.command/README.md) | 自定义动作菜单、Git 操作、编辑器启动及 Flutter 工程运行 / 构建 | 安装菜单后使用动作，或直接运行对应脚本 |
+| [Sourcetree 动作](./JobsCommand@SourceTree/README.md) | 自定义动作菜单、Git 操作、编辑器启动及 Flutter 工程运行 / 构建 | 安装菜单后使用动作，或直接运行对应脚本 |
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、使用方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-MacOS 双击根目录 [【MacOS】🧩Git仓库管理.command](./【MacOS】🧩Git仓库管理.command)；Windows 双击 [【Windows】🧩Git仓库管理.cmd](./【Windows】🧩Git仓库管理.cmd)。入口由自身位置找到 `Git仓库管理/`，传入当前父仓，不依赖终端所在目录，也不是 Finder 替身或固定路径快捷方式。
+MacOS 双击根目录 [【MacOS】🧩Git仓库管理.command](./【MacOS】🧩Git仓库管理.command)；Windows 双击 [【Windows】🧩Git仓库管理.cmd](./【Windows】🧩Git仓库管理.cmd)。入口由自身位置找到隐藏源码目录 `.Git仓库管理/`，传入当前父仓，不依赖终端所在目录，也不是 Finder 替身或固定路径快捷方式。
 
-首次未有本平台产物时，按[面板说明](./Git仓库管理/README.md#build)运行该平台构建入口；已有产物通过 `latest-macos.json` / `latest-windows.json` 定位。源码运行、构建依赖、三项操作和错误处理集中在该说明，不再维护三份根脚本的参数表。
+首次未有本平台产物时，按[面板说明](./.Git仓库管理/README.md#build)运行该平台构建入口；已有产物通过 `latest-macos.json` / `latest-windows.json` 定位。源码运行、构建依赖、三项操作和错误处理集中在该说明，不再维护三份根脚本的参数表。
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、执行范围与结果 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -106,7 +106,7 @@ MacOS 双击根目录 [【MacOS】🧩Git仓库管理.command](./【MacOS】🧩
 
 ## <span id="jobs-toc-heading-6" data-jobs-toc="v2">五、环境准备与排查 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-Git 管理面板的成品携带 Python 与图形依赖，运行仍需本机健康的 Git；源码和构建环境要求见[面板说明](./Git仓库管理/README.md#environment)。面板不依赖 fzf、Homebrew 或旧 Shell 脚本。审计器使用本机已有解释器，缺失的检查器记为未验证。
+Git 管理面板的成品携带 Python 与图形依赖，运行仍需本机健康的 Git；源码和构建环境要求见[面板说明](./.Git仓库管理/README.md#environment)。面板不依赖 fzf、Homebrew 或旧 Shell 脚本。审计器使用本机已有解释器，缺失的检查器记为未验证。
 
 运行失败时先查看终端指出的仓库或文件路径与日志，再处理依赖、权限、分支或未提交状态。语法检查可以使用[跨平台审计器](#script-audit)，开发回归入口及隔离范围见 [Tests/README.md](./Tests/README.md)。语法通过不等于实际安装、构建、网络或 GUI 功能已经验收。
 
@@ -140,28 +140,28 @@ Homebrew 的发现、健康检查、安装路径选择与复检均封装在每�
 
 <strong id="readonly-submodule-mode">下载依据与旧入口差异</strong>
 
-默认勾选“跟随远端分支最新提交”和递归；取消前一项时按父仓记录的固定提交下载。新面板不拉取入口父仓、不自动舍弃本地修改、不继承旧脚本自动提交开关；完整功能和当前限制见[面板说明](./Git仓库管理/README.md#operations)。旧三份源码、原说明和迁移对照保留在[历史归档](./Git仓库管理/legacy/README.md)，不会作为 GUI 的运行后端。
+默认勾选“跟随远端分支最新提交”和递归；取消前一项时按父仓记录的固定提交下载。新面板不拉取入口父仓、不自动舍弃本地修改、不继承旧脚本自动提交开关；完整功能和当前限制见[面板说明](./.Git仓库管理/README.md#operations)。本仓只保留当前 GUI 作为 Git 管理入口，不保留可运行的旧终端后端。
 
 ## 七、<span id="repository-layout">目录结构</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-本仓 Git 配置集中到 [Git仓库管理/](./Git仓库管理/README.md)，根目录只保留两个平台启动入口；各工具子仓的脚本用途和执行流程在各自 README 中说明。`OS@Extension/` 是普通分类目录，没有独立 Git；其中两个扩展仓仍由本仓直接登记和管理。
+本仓 Git 配置集中到[隐藏源码目录](./.Git仓库管理/README.md)，根目录只保留两个平台启动入口；各工具子仓的脚本用途和执行流程在各自 README 中说明。`OS@Extension/` 是普通分类目录，没有独立 Git；其中两个扩展仓仍由本仓直接登记和管理。
 
-`JobsCommand@Flutter`、`JobsCommand@Gits`、`JobsCommand@Others`、`JobsSh.sh`、`SourceTree.command` 均按 `MacOS/` 与 `WindowsOS/` 分开：原 Shell 脚本与资源在 `MacOS/`，Windows 使用原生 PowerShell 与可双击 `.cmd`。iOS 模拟器、Xcode 与 Apple 专属工具链入口只保留在 macOS；各子仓 README 列出逐项功能对照、平台排除及验证边界。
+`JobsCommand@Flutter`、`JobsCommand@Gits`、`JobsCommand@Others`、`JobsCommand@Sh`、`JobsCommand@SourceTree` 分别使用同名前缀的双端目录：`Flutter@MacOS/` / `Flutter@WindowsOS/`、`Gits@MacOS/` / `Gits@WindowsOS/`、`Others@MacOS/` / `Others@WindowsOS/`、`Sh@MacOS/` / `Sh@WindowsOS/`、`SourceTree@MacOS/` / `SourceTree@WindowsOS/`。Windows 使用原生 PowerShell 与可双击 `.cmd`；iOS 模拟器、Xcode 与 Apple 专属工具链入口只保留在 macOS；各子仓 README 列出逐项功能对照、平台排除及验证边界。
 
 | 路径 | 职责 |
 | --- | --- |
 | [JobsCommand@Flutter/](./JobsCommand@Flutter/README.md) | Flutter 环境、工程、构建与常用工具脚本。 |
 | [JobsCommand@Gits/](./JobsCommand@Gits/README.md) | Git 下载、关联、历史、迁移等操作脚本。 |
 | [JobsCommand@Others/](./JobsCommand@Others/README.md) | 通用文件处理与终端工具脚本。 |
+| [JobsCommand@Sh/](./JobsCommand@Sh/README.md) | Shell 工具与环境安装脚本。 |
 | [JobsCommand@iOS/](./JobsCommand@iOS/README.md) | iOS 开发环境、工程维护、安装与构建脚本。 |
 | [JobsConfigOS/](./JobsConfigOS/README.md) | 系统、编辑器、代码片段及 Codex 等配置子仓。 |
 | [JobsPythonTools.py/](./JobsPythonTools.py/README.md) | Python 工具子仓及跨平台运行、打包入口。 |
-| [JobsSh.sh/](./JobsSh.sh/README.md) | Shell 工具与环境安装脚本。 |
-| [OS@Extension/MacOS@Extension/](./OS@Extension/MacOS@Extension/README.md) | Finder 扩展工程及打包、安装入口。 |
-| [SourceTree.command/](./SourceTree.command/README.md) | Sourcetree 自定义动作、维护脚本及菜单资源。 |
-| [OS@Extension/WindowsOS@Extension/](./OS@Extension/WindowsOS@Extension/README.md) | Windows 资源管理器右键扩展及组合安装入口，远端仓名为 `WindowsOS_Extension`。 |
+| [OS@Extension/MacOS@Extension/](./OS@Extension/MacOS@Extension/README.md) | Finder 扩展工程及打包、安装入口，一级功能目录以 `【MacOS】` 开头。 |
+| [JobsCommand@SourceTree/](./JobsCommand@SourceTree/README.md) | Sourcetree 自定义动作、维护脚本及菜单资源。 |
+| [OS@Extension/WindowsOS@Extension/](./OS@Extension/WindowsOS@Extension/README.md) | Windows 资源管理器右键扩展及组合安装入口，一级功能目录以 `【WindowsOS】` 开头。远端仓名为 `WindowsOS_Extension`。 |
 | [.gitmodules](./.gitmodules) | 子仓路径、克隆地址和跟踪分支登记。 |
-| [Git仓库管理/](./Git仓库管理/README.md) | Python 源码、平台构建入口、本机产物与旧版源码归档；根平台启动器使用相对路径。 |
+| [隐藏源码目录](./.Git仓库管理/README.md) | Python 源码、平台构建入口、本机产物与旧版源码归档；根平台启动器使用相对路径。 |
 | [项目相关报告/](./项目相关报告/Git父子仓管理-界面资产盘点.md) | GUI 资产盘点、当前验证状态及其它仓库维护报告。 |
 | [🔎审计脚本.py](./🔎审计脚本.py) | 独立跨平台审计入口，默认只输出终端结果；参数见[第九章](#script-audit)。 |
 | [Tests/](./Tests/README.md) | 隔离回归测试源码及留存报告；审计脚本运行时不依赖此目录，也不自动生成它。 |
@@ -174,7 +174,7 @@ Homebrew 的发现、健康检查、安装路径选择与复检均封装在每�
 - MacOS：[【MacOS】🧩管理Finder扩展.app](./OS@Extension/MacOS@Extension/【MacOS】🧩管理Finder扩展.app)，功能与使用边界见[扩展说明](./OS@Extension/MacOS@Extension/README.md)。
 - Windows：[【Windows】🧩管理资源管理器扩展.cmd](./OS@Extension/WindowsOS@Extension/【Windows】🧩管理资源管理器扩展.cmd)，功能与使用边界见[扩展说明](./OS@Extension/WindowsOS@Extension/README.md)。
 
-本轮不修改这两套系统扩展，也不执行实际清理。旧入口的历史说明及退出日常测试发现的夹具见[归档说明](./Git仓库管理/legacy/README.md)。
+本轮不修改这两套系统扩展，也不执行实际清理。Git 管理面板不重复提供缓存清理能力。
 
 ## 九、<span id="script-audit">跨平台脚本审计</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

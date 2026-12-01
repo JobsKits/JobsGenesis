@@ -26,7 +26,7 @@
 	url = ../JobsPythonTools.git
 	branch = main
 [submodule "JobsSh.sh"]
-	path = JobsSh.sh
+	path = JobsCommand@Sh
 	url = ../JobsSh.git
 	branch = main
 [submodule "MacOS@Extension"]
@@ -34,7 +34,7 @@
 	url = ../MacOS_Extension.git
 	branch = main
 [submodule "SourceTree.command"]
-	path = SourceTree.command
+	path = JobsCommand@SourceTree
 	url = ../SourceTree.sh.git
 	branch = main
 [submodule "WindowsOS@Extension"]

@@ -36,7 +36,7 @@ Windows可用 `py -3.13 ./build.py`。只支持在目标 MacOS / Windows 本机�
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、高层流程与产物 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 确认后检查平台与依赖；任何失败立即停止。
-- 只清理本工具当前平台 `Git仓库管理/dist/MacOS/` 或 `dist/WindowsOS/` 与对应 `latest-*.json`；拒绝符号链接输出目录和清单，不触及源码、用户配置、另一端产物或其它工具输出。
+- 只清理本工具当前平台 `.Git仓库管理/dist/MacOS/` 或 `dist/WindowsOS/` 与对应 `latest-*.json`；拒绝符号链接输出目录和清单，不触及源码、用户配置、另一端产物或其它工具输出。
 - 按一次构建时间建立 `dist/<平台>/YYYY.MM.DD HH-mm-ss/`，在本次临时目录保存PyInstaller工作文件。
 - 将Python、图形依赖和应用模块生成本端成品，脱离开发源码导入路径做冻结启动检查，核对`frozen=true`和业务扫描未失败。
 - MacOS生成APP、DMG、ZIP；Windows生成onedir EXE及ZIP，同时输出依赖许可和`build-info.json`（系统／架构／Python／依赖／源码摘要／启动结果）。

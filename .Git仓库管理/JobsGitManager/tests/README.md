@@ -36,6 +36,6 @@ python3.13 -B -m unittest discover -s tests -p "test_*.py" -v
 
 后端使用Python标准库unittest和健康Git；涉及已有目录过滤器的临时夹具需要本机Node，缺少时按具体用例显示跳过。界面测试需要工程声明的图形依赖，可使用`QT_QPA_PLATFORM=offscreen`在隔离进程验证。
 
-终端显示每项用例与真实失败／跳过，测试不自动更新项目报告。完整执行结果、MacOS成品启动、迁移与Windows本机待验状态见[资产盘点](../../../项目相关报告/Git仓库管理资产盘点.md#validation)。
+终端显示每项用例与真实失败／跳过，测试不自动更新项目报告。完整执行结果、MacOS成品启动、迁移与Windows本机待验状态见[资产盘点](../../../项目相关报告/Git父子仓管理-界面资产盘点.md#validation)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

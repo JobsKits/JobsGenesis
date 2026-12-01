@@ -14,7 +14,7 @@ main() {
         target="$(/usr/bin/plutil -extract executable raw -o - "$manifest" 2>/dev/null)"
     fi
     if [[ -z "$target" || "$target" == /* || "$target" == *'..'* || ! -d "${delivery}/${target}" || "$target" != dist/*.app ]]; then
-        /usr/bin/osascript -e 'display alert "Git 仓库管理" message "缺少本机应用包。请在 Git仓库管理 文件夹运行 MacOS 打包入口。" as critical'
+        /usr/bin/osascript -e 'display alert "Git 仓库管理" message "缺少本机应用包。请在隐藏源码目录运行 MacOS 打包入口。" as critical'
         return 1
     fi
     /usr/bin/open -n "${delivery}/${target}" --args --repo "$repository" "$@"
