@@ -19,15 +19,19 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+**🧜 导出 Mermaid 图**　[MacOS Finder](<./MacOS@Extension/【MacOS】JobsMermaidExporter/README.md>) 和 [WindowsOS Explorer](<./WindowsOS@Extension/【WindowsOS】JobsMermaidExporter/README.md>) 支持从系统桌面空白处或 `.md` 文件的右键菜单启动。选中文件时直接提取图，桌面入口可输入或拖入文件或目录。输出文件夹可输入或拖入，回车使用系统桌面。支持 SVG、高清 PNG、单页 PDF，详见[双端资产盘点](./项目相关报告/Mermaid导出资产盘点.md)。
+
 **替身与快捷方式**　对 macOS Finder 替身或 Windows `.lnk` 快捷方式使用 Jobs 自定义右键菜单时，按实际文件或文件夹匹配功能。复制路径、查看文件、打开工程和修改属性等操作使用解析后的目标。永久删除确认窗口显示将要删除的真实路径，请核对之后再确认。双端入口、边界和验证记录见[右键真实目标资产盘点](./项目相关报告/右键真实目标资产盘点.md)。
 
 **永久删除所选项目**：两端独立功能 `JobsPermanentDeleter`（`permanent-delete`）提供“永久删除”菜单。确认窗口列出完整目标与风险，隐藏语言、主题选择及标题栏系统按钮。左侧红底白字“确认”，右侧蓝底白字“取消”，默认取消，回车或 Esc 可取消。确认后直接删除所选文件或文件夹，文件夹包含其内部内容，无法通过回收站恢复。实现、成品与验证状态见[永久删除资产盘点](../项目相关报告/永久删除资产盘点.md)。
 
 **MacOS 桌面 update：** 独立 [JobsEnvironmentUpdater](./MacOS@Extension/【MacOS】JobsEnvironmentUpdater/README.md) 在系统桌面空白处提供“🔄 更新开发环境（update）”。总管理面板“文件与通用工具”可单独安装／更新或卸载；每次点击先启动 Terminal、只新建一个执行窗口，再激活该窗口，既有工作窗口保留；会话执行随包完整更新脚本，与终端直接输入 `update` 一样默认低打扰，不再使用 `-t`。显示自述后自动按顺序维护，启动时可能需要一次管理员密码，本轮保活，后续使用 `sudo -n`；FVM／全局 Flutter 更新前可选修复 Dart Pub 缓存，直接回车保留缓存并更新，输入任意字符后回车先修复再更新。其余项目自动执行，不弹出手动下载页，收尾直接汇总未完成项并退出，需要再试时重新执行 `update`。安装菜单不会运行升级；终端短命令与菜单副本各自独立，遵循同一默认交互约定。源码、依赖、成品对应及验证状态见[资产盘点](./项目相关报告/右键菜单顺序资产盘点.md#environment-update)。本项使用指定的 MacOS 更新流程，Windows 功能范围保持原说明。
 
+**Flutter 项目体检**提供七个平台的独立入口。选中平台后先检查项目 SDK 和目标工具链；有基础环境缺项时汇总列出，回车补齐并复检。第三方原生插件适配保留为代码侧待办。[平台、补齐范围与验证记录](./项目相关报告/Flutter多平台体检资产盘点.md)
+
 **Flutter 独立 Demo：** 单个含 `main()` 的 `.dart` 文件支持“从终端运行 Flutter Demo”，自动向上定位最近的 Flutter 工程，所选源码贯穿终端、设备选择与后台运行；同一工程不同 Demo 使用独立会话，辅助文件不作为入口。工程目录继续使用“从终端运行 Flutter 项目”。双端实现复用现有 Flutter 运行功能，不新增重复开关；[macOS 工具说明](./MacOS@Extension/【MacOS】JobsFlutterTools/README.md)与[Windows 工具说明](./WindowsOS@Extension/【WindowsOS】JobsFlutterTools/README.md)提供用法，更新本端 Flutter 运行功能后菜单生效。源码、测试及已安装状态见[独立运行资产盘点](./项目相关报告/Flutter-Demo独立运行资产盘点.md)。需要直接在新终端等待拖入文件时，使用 [终端环境](<../JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs/README.md>) 的 `frun`。
 
-**大前端开发辅助工具**　双端安装／卸载管理器分别列出 RN、Android、鸿蒙、Web、uni-app 五个功能组。每组提供十项可单独勾选的具体动作，组内全选／全不选只影响本组。安装或更新后，在 Finder 或文件资源管理器中右键单个工程根目录，按项目类型进入对应子菜单。MacOS 上选「▶️ 从终端运行项目」，可在终端选择 iOS 或 Android。Windows 上选「▶️ 从终端运行 RN（Android）」。Expo 工程由本地 Expo 编译、安装并启动。入口、依赖快照、打包和验证范围见[大前端右键工具资产盘点](./项目相关报告/大前端右键工具资产盘点.md)。
+**大前端开发辅助工具**　双端安装／卸载管理器分别列出 RN、Android、鸿蒙、Web、uni-app 五个功能组。各动作可单独勾选，组内全选／全不选只影响本组。安装或更新后，在 Finder 或文件资源管理器中右键单个工程根目录，按项目类型进入对应子菜单。MacOS 上选「▶️ 从终端运行项目」，可在终端选择 iOS 或 Android。Windows 上选「▶️ 从终端运行 RN（Android）」。Expo 工程由本地 Expo 编译、安装并启动。入口、依赖快照、打包和验证范围见[大前端右键工具资产盘点](./项目相关报告/大前端右键工具资产盘点.md)。
 
 **终端选择**　两端 [**fzf**](https://github.com/junegunn/fzf) 候选只显示业务选项和真实的返回、刷新、跳过阶段等操作。按 `Esc` 或 `Ctrl+C` 取消，子层按 `←` 返回。会写入状态的操作仍需按面板提示明确确认。[终端选择器资产盘点](./项目相关报告/终端选择器资产盘点.md)
 
@@ -47,7 +51,11 @@
 
 **菜单固定顺序：** macOS 联合 App 由一个 Finder 扩展按固定顺序输出 Jobs 自定义菜单，覆盖选中文件、文件夹、侧边栏及空白处。每次只显示当前目标适用且已安装的功能。Windows 桌面背景菜单的六个 Jobs 项保持既有固定相对顺序。配置、安装路线和当前验证见[右键菜单资产盘点](./项目相关报告/右键菜单顺序资产盘点.md)。
 
-**磁盘空间与清理：** 双端独立的 `disk-space-info` 功能在文件、文件夹和空白处的右键菜单显示一行 `💽 磁盘剩余：250.00 GB / 1.00 TB（25.00%）`，汇总本地存储余量与容量，不逐盘列出，百分比保留两位小数，每次重新右键直接查询系统，不沿用首次值；macOS 排除挂载的文件镜像／RAM，避免把虚拟容量重复加到真实磁盘。点击在独立终端打开随包清理流程；容量读取失败时仍可进入。终端先显示清理范围、风险和日志说明，按回车后才进入阶段选择。开发清理可回车扫描，也可输入任意字符后回车跳过。MacOS Finder 允许在 Xcode 和 iOS 模拟器打开时清理已选 DerivedData。若还选了其他 Xcode 组，最终确认后才检查 Xcode 与 `xcodebuild`。发现运行中的进程时列出路径和 PID，回车向当前用户已列出的匹配进程发送 `TERM` 并复查，输入任意字符后回车跳过其他组，继续清理已选 DerivedData。按组选择，首项默认清理当前组全部，下面支持单选／多选；回车勾选／取消、空格确认，没有勾选时空格提交当前光标项，已有勾选时仅提交已选集合，搜索无匹配时保持选择界面；跳过／取消仍按原操作行处理，最终范围确认后执行，再进入原有 `clean` 步骤。用户缓存选择器初始光标在首行「全选」，可移到次行跳过。开发分组和用户缓存的最终范围确认时，按左方向键 `←` 返回重新选择，重新确认后才执行。macOS 覆盖 Finder 侧边栏；Windows 覆盖驱动器和桌面背景，Windows 11 使用“显示更多选项”，Apple 专属分组按本端适用能力说明差异。原终端 `clean` 和双端右键版各自携带完整代码，运行不相互引用；以后功能增删改必须同任务联动。总面板分别勾选“磁盘空间总览（附：磁盘清理）”／“磁盘剩余空间”安装或更新后生效；源码更新不代表现有菜单已部署。统计、清理与安装方法见 [macOS 说明](./MacOS@Extension/【MacOS】JobsDiskSpaceInfo/README.md)、[Windows 说明](./WindowsOS@Extension/【WindowsOS】JobsDiskSpaceInfo/README.md)，功能对照与验证见[资产盘点](../项目相关报告/磁盘空间信息资产盘点.md)。
+**磁盘空间与清理。** 双端独立的 `disk-space-info` 功能在文件、文件夹和空白处的右键菜单显示一行 `💽 磁盘剩余：250.00 GB / 1.00 TB（25.00%）`。每次打开菜单时查询系统，汇总本地磁盘余量与容量，百分比保留两位小数。macOS 排除挂载的文件镜像、RAM 盘并支持 Finder 侧边栏。Windows 支持驱动器和桌面背景，Windows 11 从“显示更多选项”进入。
+
+点击容量行会打开独立终端，读取容量失败时也能进入。macOS Finder 与终端 `clean` 使用相同的开发产物、模拟器和常规清理流程，两个入口分别携带完整脚本。回车进入阶段选择，按需扫描，核对准确范围后确认。Xcode 和 iOS 模拟器应用可保持打开，正在运行的模拟器实例保留。选择器用回车勾选、空格确认，未勾选时空格提交高亮项。用户缓存首行全选、次行跳过，最终核对页支持左方向键返回。清理流程及各平台适用范围见 [macOS 说明](./MacOS@Extension/【MacOS】JobsDiskSpaceInfo/README.md) 和 [Windows 说明](./WindowsOS@Extension/【WindowsOS】JobsDiskSpaceInfo/README.md)。
+
+在总面板勾选“磁盘空间总览（附：磁盘清理）”或“磁盘剩余空间”执行安装／更新。功能对照、构建和实际菜单状态见[资产盘点](../项目相关报告/磁盘空间信息资产盘点.md)。
 
 **Android 与鸿蒙模拟器清理**　点击「💽 磁盘剩余」进入磁盘清理，在开发清理阶段选择 Android 模拟器缓存或鸿蒙模拟器日志。Android 处理已关机 AVD 的默认缓存镜像，鸿蒙通过 DevEco Emulator 识别已关机实例的专用日志目录。选中对象后核对完整路径并确认，运行中或无法复核的对象保留。模拟器实例、应用与用户数据、快照和 SDK 镜像均保留。MacOS 终端 `clean` 同步提供这两项。[功能与验收](../项目相关报告/磁盘空间信息资产盘点.md#android-harmony-cleanup)
 
@@ -84,15 +92,17 @@ macOS 的“📃 新建文件…”由独立的 [JobsFileCreator](./MacOS@Extens
 
 Flutter 工具组以“拉取Flutter项目工程相关依赖”处理联网解析，以“提取Flutter项目工程依赖”读取本机已具备的内容，以“导入Flutter项目工程依赖”恢复快照。“📤 导入 Flutter Pub 依赖”位于导入组，提取组中有对应的 Pub 叶子。选中目标项目后在终端输入或拖入完整依赖快照；先验证清单、包源码、版本和目标声明，通过后输入 `YES` 才复制本地依赖并生成覆盖配置，原配置保留备份。普通目录、不完整快照和覆盖冲突会停止；不自动执行 `pub get`。用法与恢复见 [macOS 说明](./MacOS@Extension/【MacOS】JobsFlutterTools/README.md#dependency-import)及 [Windows 说明](./WindowsOS@Extension/【WindowsOS】JobsFlutterTools/README.md)。
 
-在 Flutter 工程根目录右键，选择「⬆️ 升级 Flutter 项目依赖」，可升级全部适用依赖或单个分组。Terminal／CMD 先列出计划，确认后按依赖清单输出每组日志和执行汇总。[双端能力与验收](./项目相关报告/Flutter依赖升级资产盘点.md)
+在 Flutter 工程根目录右键，选择「⬆️ 升级 Flutter 项目依赖」，可升级全部适用依赖或单个分组。Terminal／CMD 先列出计划，在支持样式的交互终端把整段确认提示加粗标红，确认后逐组显示日志，并将成功完成行加粗标绿。[双端能力与验收](./项目相关报告/Flutter依赖升级资产盘点.md) · [右键脚本终端输出盘点](./项目相关报告/右键脚本终端输出资产盘点.md)
 
 提取 / 导入组首项分别提供“🧳 一键提取 Flutter 依赖”和“📥 一键导入 Flutter 依赖”。提取默认只收集私库候选，输入任意非空字符才全提取；提取后回车默认 ZIP，ZIP 成功后回车默认保留原目录，非空才删除。导入既接受完整迁移快照，也按内容识别改名的 `.gradle`、`.pub-cache` 或包含它们的父目录，预检并精确输入 `YES` 后才融合当前缓存及工程依赖，冲突不覆盖。SDK / JDK、凭据和未识别私库另行准备，工程加两个缓存目录不代表完整底稿。范围、限制与底稿清单见 [MacOS 一键迁移](./MacOS@Extension/【MacOS】JobsFlutterTools/README.md#one-click-migration)及 [Windows 工具说明](./WindowsOS@Extension/【WindowsOS】JobsFlutterTools/README.md)。
 
 专用“🔐 提取Flutter项目工程私库依赖”和“📥 导入Flutter项目工程私库依赖”继续承接 Git、path、自建 hosted Pub 源码及其间接依赖；普通 Pub 导入可识别私库快照。导出保留文件级 SHA-256；导入核对类型、包名、版本和声明，精确输入 `YES` 才写当前项目并备份原配置，不自动运行 `pub get`。来源不能判断访问权限时明确按候选处理，原生制品按一键迁移或各平台专用入口的实际范围收集。 本轮 Pub／私库提取入口和验证见[资产盘点](./项目相关报告/Flutter-Pub依赖提取资产盘点.md)。
 
-在 MacOS 的原生 iOS 工程文件夹右键，打开「iOS 开发辅助工具」，可安装或更新 Pod 依赖、清理当前工程的构建产物、新建模拟器、从终端安装并运行工程，或打包真机 `.ipa` 与模拟器 `.app.zip`。打包默认选真机，无可用真机时选模拟器，再用 `fzf` 选择具体设备。输出目录可输入或从 Finder 拖入，直接回车使用系统桌面。该菜单由 MacOS Finder 提供。见[操作说明](./MacOS@Extension/【MacOS】JobsIOSTools/README.md)和[资产盘点](./项目相关报告/iOS开发辅助工具资产盘点.md)。
+在 MacOS 的原生 iOS 工程文件夹右键，打开「iOS 开发辅助工具」，可安装或更新 Pod 依赖、清理当前工程的构建产物、执行 PIF 解锁、新建模拟器、从终端安装并运行工程，或打包真机 `.ipa` 与模拟器 `.app.zip`。PIF 解锁在终端列出影响范围，直接按回车确认。打包默认选真机，无可用真机时选模拟器，再用 `fzf` 选择具体设备。输出目录可输入或从 Finder 拖入，直接回车使用系统桌面。该菜单由 MacOS Finder 提供。见[操作说明](./MacOS@Extension/【MacOS】JobsIOSTools/README.md)和[资产盘点](./项目相关报告/iOS开发辅助工具资产盘点.md)。
 
 IDE 项目入口先排除空目录；仅有 `.DS_Store`、`Thumbs.db`、`desktop.ini` 也视为空。Android Studio 仅对 Android 原生、Flutter 官方或 Flutter 鸿蒙项目根目录显示；VSCode 对非 iOS 的非空普通目录显示；Xcode 仅在 macOS 对明确的 iOS 工程目录或有效工程包显示。Flutter 根目录包含 `ios/` 子工程时仍优先按 Flutter 处理；纯 macOS 工程和单独的 `Package.swift` 不自动判为 iOS。菜单生成和点击打开前均复核，具体识别依据见 [macOS IDE 说明](./MacOS@Extension/【MacOS】JobsProjectTools/README.md)及 [Windows Android Studio 说明](./WindowsOS@Extension/【WindowsOS】JobsAndroidStudioOpener/README.md)、[Windows VSCode 说明](./WindowsOS@Extension/【WindowsOS】JobsVSCodeOpener/README.md)。
+
+在双端管理器的「鸿蒙」组中勾选「🛠️ 用 DevEco-Studio 打开」并安装或更新。右键单个原生鸿蒙工程根目录即可用本机 [**DevEco Studio**](https://developer.huawei.com/consumer/cn/deveco-studio/) 打开。ArkTS 与仓颉工程使用同一识别规则，根目录须同时包含 `oh-package.json5` 和 `build-profile.json5`。已启用的「鸿蒙开发相关辅助工具」子菜单排在该入口之后。Windows 11 可从「显示更多选项」进入。详见[大前端右键工具资产盘点](./项目相关报告/大前端右键工具资产盘点.md#harmony-open-deveco)。
 
 两端单文件右键提供“🔎 查看文件指纹 Hash（SHA-256）”：在新终端显示所选路径与 SHA-256，并把纯摘要复制到系统剪贴板，读取失败时保留原剪贴板。独立安装包分别见 [MacOS 文件指纹](./MacOS@Extension/【MacOS】JobsFileHasher/README.md)与 [Windows 文件指纹](./WindowsOS@Extension/【WindowsOS】JobsFileHasher/README.md)。仅单个普通文件可用，目录、符号链接、多选与空白隐藏。
 
@@ -104,15 +114,17 @@ IDE 项目入口先排除空目录；仅有 `.DS_Store`、`Thumbs.db`、`desktop
 
 Flutter 鸿蒙工程提供“📦 打包鸿蒙（HAP + APP）”，使用工程已绑定的鸿蒙 FVM SDK，固定 release 依次构建两种包；只有两步及两类非空产物均通过才整体成功。普通 Flutter 工程不显示该快捷入口，已有签名由工程管理。菜单启用与工具链要求见 [macOS Flutter 工具](./MacOS@Extension/【MacOS】JobsFlutterTools/README.md)和 [Windows Flutter 工具](./WindowsOS@Extension/【WindowsOS】JobsFlutterTools/README.md)。安装 / 更新后生效，真实编译与设备安装另验。
 
-两端 Flutter 工具组提供“📚 下载Gradled分发与构建插件”和“🚀 一键配置 Flutter 项目”。一键配置通过 [**fzf**](https://github.com/junegunn/fzf) 选择 [**FVM**](https://fvm.app/)（首选）或系统 [**Flutter**](https://flutter.dev/)，以及项目 [**jEnv**](https://www.jenv.be/)（首选）或系统 Java；Windows 使用独立的原生 [**JEnv-for-Windows**](https://github.com/FelixSelter/JEnv-for-Windows)。选择保存在项目 `.jobs/flutter-environment.json`，绝对路径换机后须重新选择。按项目 Wrapper 锁定版本下载 [**Gradle**](https://gradle.org/)，检查 Java 兼容性并校验 SHA-256，再解析 Pub 依赖、预热构建插件；提供有界超时、重试和备用下载来源，不自动升级项目 Gradle / AGP 或改系统代理。两项均可在管理面板独立勾选，依赖和执行边界见各平台 Flutter 工具说明。
+Flutter 项目右键的「从终端运行」会同时展示工程锁定的 SDK 和最新 stable 的查询来源。SDK 下载上下文的说明为绿色，链接为蓝色。新建 iOS、Android 或鸿蒙模拟器时，选好机型和系统镜像后输入名称，直接回车采用提示中的默认名。名称有效即创建并启动，无需再确认。名称无效或已占用时重新输入，已有实例保持原名。Windows 支持 Android 和鸿蒙，iOS 仅限 MacOS。下载源超时后可切换到国内镜像。鸿蒙 SDK 版本不符时，在配置终端按回车查询适配正式版，用方向键选择并回车安装。优先使用 FVM，必要时回退到用户级全局鸿蒙 SDK，安装后在本轮复检并继续。正式版目录中没有兼容版本时，首项推荐独立安装鸿蒙支持的最高正式版，也可重新查询。若独立 SDK 通过核验但低于工程根目录 `pubspec.yaml` 的 `environment.flutter` 或 `environment.sdk` 要求，会保留工程约束与绑定，跳过鸿蒙构建并继续其余平台。[下载与验收记录](./项目相关报告/Flutter-Demo独立运行资产盘点.md#sdk-network)
+
+两端 Flutter 工具组提供“📚 下载Gradled分发与构建插件”和“🚀 一键配置 Flutter 项目”。一键配置通过 [**fzf**](https://github.com/junegunn/fzf) 选择 [**FVM**](https://fvm.app/)（首选）或系统 [**Flutter**](https://flutter.dev/)，Android 目标另外选择项目 [**jEnv**](https://www.jenv.be/)（首选）或系统 Java；Windows 使用独立的原生 [**JEnv-for-Windows**](https://github.com/FelixSelter/JEnv-for-Windows)。主线 SDK 选择保存在项目 `.jobs/flutter-environment.json`，绝对路径换机后须重新选择。按项目 Wrapper 锁定版本下载 [**Gradle**](https://gradle.org/)，检查 Java 兼容性并校验 SHA-256，再解析 Pub 依赖、预热构建插件；提供有界超时、重试和备用下载来源，不自动升级项目 Gradle / AGP 或改系统代理。两项均可在管理面板独立勾选，依赖和执行边界见各平台 Flutter 工具说明。
 
 “拉取Flutter项目工程相关依赖”只列 Pub、Android 原生、OpenHarmony、Web，macOS 另有 CocoaPods 与 Swift Package；“安装/切换Flutter运行环境”包含“安装/切换Flutter SDK”“安装/切换Flutter@OpenHarmony SDK”“安装/切换Java SDK”；“Flutter 资源与构建依赖”依次包含“下载Gradled分发与构建插件”“下载Flutter平台资源”“准备原生库与构建依赖（组合操作）”。“查看当前Flutter项目工程的SDK版本”位于“Flutter项目体检”。各项可独立勾选、安装与卸载，继续使用现有 Flutter 聚合包。一键配置在 Pub 后按目标复用同一内核，再以同一启动配置真实编译以触发 FFI / CMake / 插件延迟下载，最后进入已有实际运行验收。原生依赖准备会编译但不安装或启动 App；SDK / precache 不代替平台系统工具，版本、target、flavor、模式与架构限定成功范围，不承诺任意配置全部离线。Pub 源码继续使用原提取 / 导入格式；“提取Flutter项目工程依赖”和“导入Flutter项目工程依赖”分别提供对应的平台快照叶子，按宿主、工具版本、组件与工程锁指纹完整校验，冲突不覆盖。Gradle / OHPM / Hvigor 组件分开选择；native 是本机构建缓存，precache 只含 Flutter artifacts、不含 SDK 源码 / Dart；Web 原生扩展要求同宿主与 Node。导入不执行归档脚本，不保证任意跨宿主离线。
 
 资源与组合操作的区别：`flutter precache` 缓存选定 Flutter SDK 的平台制品，组合操作则按一个目标执行 Pub 前置、平台包解析和实际构建；已有缓存会被复用，两者都不代表全部平台已经就绪。具体制品示例及执行链见 [macOS FAQ](./MacOS@Extension/【MacOS】JobsFlutterTools/README.md#dependency-faq)与 [Windows FAQ](./WindowsOS@Extension/【WindowsOS】JobsFlutterTools/README.md#dependency-faq)。
 
-一键配置在 GUI 中展示水平里程碑，各阶段下面细分 SDK、平台组件、许可证、原生依赖、设备、启动配置及运行验收子节点，分别标记等待、进行中、成功、失败或需用户处理，不显示推测百分比。窗口显示工具版本与构建号，节点显示实际检测版本，连接符统一为 `>>>>>`。下半部使用真实交互终端：macOS 为 PTY + 随包离线终端，Windows 优先嵌入经典 conhost/CMD，系统拒绝嵌入时明确回退独立终端；fzf、许可证和参数仍可交互。上下两区之间的分隔条可拖动调整高度，终端/控制台同步适配尺寸，日志保持独立滚动。完整原始输出及状态事件独立保存在本次本机会话目录，不以界面滚动缓冲区代替日志，分享前须核对其中的敏感信息。
+右键 Flutter 工程文件夹，打开“Flutter 开发相关辅助工具 → 🚀 一键配置 Flutter 项目”。先在窗口中逐项勾选目标，至少选一项才可开始。选择仅对本次有效。系统标题栏只显示「Flutter 项目配置」，目标项目名紧跟面板标题。展开「平台」可勾选目标。右侧圆形电源键启动配置，运行中再次点击取消。右下角只保留日志入口。等待用户选择或输入时，当前阶段显示「等待中」，平台与阶段计时同步暂停。程序继续后恢复计时，动态省略号单独绘制，数字位置固定。单平台时，放大的平台名、状态圆点和用时同排居中。多选平台时，MacOS 分站展示各平台用时，Windows 按事件切换当前平台。每个阶段在线下用一行显示状态与耗时，子步骤用一行显示名称、状态和可用版本。运行站点向外扩散同心圆，上层绿线的波峰向右移向当前站。系统启用减少动态效果时，路线静止。上方平台路线仅供查看。点击阶段或子步骤「待处理」左侧的红底白色问号，弹窗指向图标，显示原因、下一步和日志入口。主题可选跟随系统、白天、黑夜或液态玻璃，语言可跟随系统或手动选择十种界面语言。下半区保留可拖动分隔的交互终端，支持 fzf、许可和启动参数输入。MacOS 的 PTY 终端可用 `⌘A` 全选、`⌘C` 复制选区、`Ctrl+C` 中断任务。Windows 优先嵌入经典控制台，无法嵌入时打开独立终端。完整日志和状态事件按本次会话保存在本机。
 
-流程只为工程已有且当前系统可构建的目标准备工具链。Android 补齐 SDK、Command-line Tools、platform/build-tools 及工程要求的 NDK/CMake；macOS 的 Apple 平台准备 Xcode/CLT、CocoaPods/Bundler 或原工程的 Swift Package Manager 依赖，Windows 桌面检查或补齐 Visual Studio C++ 工作负载，Web 准备可用浏览器。后续选择真机/模拟器，空列表可重载或进入已有模拟器工具；选择已有启动配置或明确输入入口、flavor、dart-define。本人确认后实际构建、安装并运行，收到对应应用的 `app.started` 才标记运行验证通过。也可仅准备环境并保留未验收状态；Apple 许可、私库认证、真机签名及供应商架构限制不会被自动绕过。鸿蒙目标仍要求独立适配入口提供的 SDK 与已有 DevEco 工具，普通官方 Flutter 不能代替。
+macOS 可选 Android、iOS、macOS、Web 和 HarmonyOS，Windows 可选 Android、Web、Windows 和 HarmonyOS。一般目标须已有对应工程目录。勾选 HarmonyOS 时可单独准备适配版 Flutter、DevEco 工具及缺少的 `ohos/`，主线 FVM 绑定沿用原值。Android 检查工程 SDK、platform-tools、build-tools 和声明的 NDK／CMake。支持模拟器的宿主还会补齐 Flutter 可找到的 `avdmanager`、Emulator 与匹配架构的 Google Play 系统镜像。许可证在终端中确认，设备实例由后续创建或运行入口管理。Apple、Windows 桌面和 Web 分别准备工程需要的 Xcode／Pods／SPM、Visual Studio C++ 或浏览器。勾选多个目标时逐个平台执行并记录结果，取消会停止余下目标。运行验收需用户选择实际运行并收到对应应用的 `app.started`。[配置资产与验证记录](./项目相关报告/Flutter-Demo独立运行资产盘点.md#flutter-project-setup)
 
 两端隐藏文件菜单都表达下一步动作：当前隐藏时为“👁️ 显示文件”，当前显示时为“🙈 隐藏文件”；读取失败时禁用，不猜测状态。macOS 对桌面和文件夹空白处提供入口，Windows 对系统桌面空白处提供入口；均只改变当前用户的显示偏好，不修改文件属性。macOS 的桌面六项由统一菜单按“新建 iOS → 新建 Android → 新建 Harmony → Android 检测修复 → Harmony 检测修复 → 隐藏文件动作”固定排序，未启用的功能直接省略。
 

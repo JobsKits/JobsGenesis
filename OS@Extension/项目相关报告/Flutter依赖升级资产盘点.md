@@ -8,7 +8,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-适用范围为 macOS Finder、Windows 文件资源管理器和 macOS Sourcetree 的 Flutter 工程右键菜单。核对日期为 2026-11-24。
+适用范围为 macOS Finder、Windows 文件资源管理器和 macOS Sourcetree 的 Flutter 工程右键菜单。Finder 与 Explorer 终端提示及成功输出于 2026-12-11 复核。
 
 ## 一、入口与执行
 
@@ -17,7 +17,7 @@
 | [macOS Finder](../MacOS@Extension/【MacOS】JobsFlutterTools/README.md#dependency-upgrade) | 选中 Flutter 工程根目录 → Flutter开发相关辅助工具 → 升级 Flutter 项目依赖。提供全部和九个单组入口，打开独立 Terminal 会话。 | 复用项目绑定 FVM SDK，未声明 FVM 时使用已记录或当前可用 Flutter。叶子开关随既有扩展管理配置保存。 |
 | [Windows 文件资源管理器](../WindowsOS@Extension/【WindowsOS】JobsFlutterTools/README.md#dependency-upgrade) | 同一菜单路径，提供全部和六个单组入口，打开独立 CMD。Windows 11 从「显示更多选项」进入。 | 复用项目绑定 FVM SDK，未声明 FVM 时可复用已记录的系统 Flutter。叶子开关随已安装包保存。 |
 | [macOS Sourcetree](<../../JobsCommand@SourceTree/SourceTree@MacOS/【MacOS@SourceTree】⬆️升级 Flutter 项目依赖.command/README.md>) | 仓库右键 → 自定义操作 → 升级 Flutter 项目依赖。先验证 `$REPO` 根的 `dependencies.flutter.sdk: flutter`，不向子目录搜索。通过后在 Terminal 打开全部依赖升级计划。 | 通过 Sourcetree 当前用户动作配置持久化。普通 Git、纯 Dart 与坏清单直接跳过。Terminal 复核工程、使用随包升级脚本，显示分组升级计划，提示整段红色加粗，直接回车执行。其它输入或 EOF 取消。 |
-| Finder／Explorer 全部或单组升级 | 启动后显示选中工程、依赖计划和跳过原因。输入精确的 `YES` 后执行，回车、其它输入或 EOF 取消。每组以 `====================` 分隔，子组也有独立标题。 | 带确认的运行在工程 `.dart_tool` 持有互斥锁。命令原始输出实时显示，末尾汇总完成、失败、跳过。全部升级中单组失败后继续其它组，最终退出码为非零。确认只用于本次运行。 |
+| Finder／Explorer 全部或单组升级 | 启动后显示选中工程、依赖计划和跳过原因。支持样式的交互终端整行红色加粗提示精确输入 `YES`，回车、其它输入或 EOF 取消。每组以 `====================` 分隔，子组也有独立标题。 | 带确认的运行在工程 `.dart_tool` 持有互斥锁。命令原始输出实时显示，脚本的 `[完成]` 行与汇总中的已完成数量使用绿色加粗。纯文本模式保留相同文字。全部升级中单组失败后继续其它组，最终退出码为非零。确认只用于本次运行。 |
 
 ## 二、依赖分组与升级范围
 
@@ -37,6 +37,8 @@
 - macOS 使用 [Finder 菜单](../MacOS@Extension/【MacOS】JobsFlutterTools/JobsFlutterToolsFinderSync/FinderSync.swift)、[Terminal 分发器](../MacOS@Extension/【MacOS】JobsFlutterTools/Scripts/Tools/【MacOS】DispatchFlutterTools.zsh/【MacOS】DispatchFlutterTools.zsh)和[随包 Dart 脚本](../MacOS@Extension/【MacOS】JobsFlutterTools/Scripts/Tools/DependencyUpgrade/FlutterDependencyUpgrade.dart)。隔离 Debug 构建、资源字节核对、宿主与扩展严格签名校验通过。Finder 菜单和宿主运输通过 1,334 条断言，分发器通过 15 条隔离断言。本机 Finder 仍需部署新构建后核验。
 - Windows 使用 [Explorer 菜单表](../WindowsOS@Extension/【WindowsOS】JobsFlutterTools/Scripts/FlutterToolsMenu.h)、[CMD 动作模块](../WindowsOS@Extension/【WindowsOS】JobsFlutterTools/Scripts/Action.psm1)和[随包 Dart 脚本](../WindowsOS@Extension/【WindowsOS】JobsFlutterTools/Scripts/DependencyUpgrade/FlutterDependencyUpgrade.dart)。C++ 菜单结构检查、PowerShell 选择器 160 条断言、打包与分发 221 条断言通过。7 项动作在隔离路径中复核参数、FVM 优先级和退出码。实际 Windows Explorer、Windows PowerShell 5.1 与 CMD 批处理工具执行待验。
 - 两端 Dart 分析通过，随包的两份 Dart 文件逐字节一致。用替身命令验证确认／取消、九组分隔、失败后继续和 Xcode 锁恢复。Android 使用真实 Gradle 9.5.0 与本地 Maven 仓库验证两条版本升级及锁文件更新，约束冲突时逐字节恢复声明和锁文件。截图工程仅做只读预检。
+- 2026-12-11 使用临时工程、替身命令及伪终端通过 28 项隔离检查，覆盖 MacOS 分发器和 Windows 随包 Dart 的确认、取消、成功、失败退出码及纯文本降级。Windows PowerShell 包装器通过语法检查、原有打包分发测试和控制台模式替身测试。原生 Explorer／CMD 运行待验。
+- 2026-12-11 本机应用程序中的 FlutterTools 已更新。随包脚本与源码逐字节一致，联合 App 签名、唯一启用路径和 57 项菜单配置已核对。直接调用已安装分发器，通过伪终端及替身命令验了绿色完成、失败和禁色取消。实际 Finder 点击未重跑，未执行真实项目依赖升级。
 - macOS Sourcetree 已安装并正常重载，升级动作位于重新拉取依赖之后、自动生成代码之前。实点 Flutter Demo 后 Sourcetree 确认已交接 Terminal，实点普通 Git 仓库 `JobsGenesis` 显示跳过。隔离 PTY 使用真实 Dart 验证计划、特殊字符路径和回车取消零写入。运行库与备灾库脚本和资源一致，35 条旧动作的配置及相对顺序核对通过。实际项目依赖保持未执行升级。
 - 2026-11-24 修复 Sourcetree 在带 `.java-version` 的工程中退出 127。启动器直接按脚本资源目录加载两个模块，并随包提供 Java 绑定所需的只读项目识别器。Terminal 接收单行命令并保留退出码。截图工程复现旧版失败，已安装修复版用实际 Dart 跑到升级确认，回车取消后退出 0。普通仓库跳过和双份源码一致性复验通过。
 - Sourcetree 确认提示改为整段红色加粗，输入前复位。已装入口通过 12 组 PTY 回归与 113 项断言，覆盖空回车触发一次替身升级、非空输入及 EOF 取消、禁色和输出重定向。截图工程复核红字和取消通过，抽查清单与锁文件哈希一致。
