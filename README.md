@@ -1,5 +1,7 @@
 # JobsGenesis 脚本与开发工具
 
+![Collection Developer Tools](https://img.shields.io/badge/collection-Developer%20Tools-0369a1)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->

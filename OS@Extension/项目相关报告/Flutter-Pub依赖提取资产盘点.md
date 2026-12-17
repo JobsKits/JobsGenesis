@@ -14,10 +14,10 @@
 
 | 平台与入口 | 业务源码 | 行为 |
 | --- | --- | --- |
-| macOS Finder 的 Flutter 工具组，普通 Pub／专用私库提取 | [工具组提取脚本](../MacOS@Extension/【MacOS】JobsFlutterTools/Scripts/Tools/【MacOS】ExtractFlutterDependencies.zsh/【MacOS】ExtractFlutterDependencies.zsh) | 打开独立终端，确认后选输出父目录、提取范围及后续归档。专用私库入口固定范围。 |
-| macOS 独立 Flutter 依赖提取 | [独立提取脚本](../MacOS@Extension/【MacOS】JobsFlutterDependencyExtractor/Scripts/【MacOS】ExtractFlutterDependencies.zsh/【MacOS】ExtractFlutterDependencies.zsh) | 在可见终端内执行提取；回车选默认私库候选。 |
-| Windows 文件资源管理器的 Flutter 工具组，普通 Pub／专用私库提取 | [工具组提取 worker](../WindowsOS@Extension/【WindowsOS】JobsFlutterTools/Scripts/Actions/extract/Scripts/Action.psm1) | 确认后先选输出父目录，再选择范围。优先检查项目 FVM Dart，继续探测现有原生 Flutter／Dart SDK。提取完成后可选择 ZIP。 |
-| Windows 独立 Flutter 依赖提取的既有安装 | [独立业务脚本](../WindowsOS@Extension/【WindowsOS】JobsFlutterDependencyExtractor/Scripts/Action.psm1) | 范围默认私库候选，原先默认全部。新安装入口转交 Flutter 工具组，既有独立业务源码也支持 ZIP 流程。 |
+| macOS Finder 的 Flutter 工具组，普通 Pub／专用私库提取 | [工具组提取脚本](<../MacOS@Extension/【MacOS】Flutter 工具/Scripts/Tools/【MacOS】ExtractFlutterDependencies.zsh/【MacOS】ExtractFlutterDependencies.zsh>) | 打开独立终端，确认后选输出父目录、提取范围及后续归档。专用私库入口固定范围。 |
+| macOS 独立 Flutter 依赖提取 | [独立提取脚本](<../MacOS@Extension/【MacOS】提取 Flutter Pub 依赖/Scripts/【MacOS】ExtractFlutterDependencies.zsh/【MacOS】ExtractFlutterDependencies.zsh>) | 在可见终端内执行提取；回车选默认私库候选。 |
+| Windows 文件资源管理器的 Flutter 工具组，普通 Pub／专用私库提取 | [工具组提取 worker](../WindowsOS@Extension/【WindowsOS】Flutter开发相关辅助工具/Scripts/Actions/extract/Scripts/Action.psm1) | 确认后先选输出父目录，再选择范围。优先检查项目 FVM Dart，继续探测现有原生 Flutter／Dart SDK。提取完成后可选择 ZIP。 |
+| Windows 独立 Flutter 依赖提取的既有安装 | [独立业务脚本](<../WindowsOS@Extension/【WindowsOS】提取 Flutter 第三方依赖/Scripts/Action.psm1>) | 范围默认私库候选，原先默认全部。新安装入口转交 Flutter 工具组，既有独立业务源码也支持 ZIP 流程。 |
 
 输出父目录直接回车使用系统桌面。普通提取回车选择 Git、path、自建 Pub 源等私库候选，输入任意非空字符后回车选择全部。Dart 检查确认后读取当前项目已解析的依赖，生成带清单的独立目录和本轮日志。完成后回车打包 ZIP，非空保留目录。ZIP 通过完整目录校验后再次询问，回车保留源目录，非空才删除本轮提取目录。同名 ZIP、回执越界、校验失败和确认期间的文件变化都会保留源目录。
 

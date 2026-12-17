@@ -30,6 +30,6 @@
 
 ### 源码入口
 
-- [Finder 菜单](../MacOS@Extension/【MacOS】JobsFlutterTools/JobsFlutterToolsShared/FlutterToolsRequest/FlutterToolsRequest.swift) · [Explorer 菜单](../WindowsOS@Extension/【WindowsOS】JobsFlutterTools/Scripts/FlutterToolsMenu.h)
-- [体检与复检](../MacOS@Extension/【MacOS】JobsFlutterTools/Scripts/Tools/FlutterProjectTools.dart) · [平台检查与修复](../MacOS@Extension/【MacOS】JobsFlutterTools/Scripts/Tools/PlatformDoctor.dart)
-- [macOS 鸿蒙修复入口](../MacOS@Extension/【MacOS】JobsFlutterTools/Scripts/Tools/【MacOS】RunFlutterProject.zsh/【MacOS】RunFlutterProject.zsh) · [Windows 鸿蒙修复入口](../WindowsOS@Extension/【WindowsOS】JobsFlutterTools/Scripts/RepairHarmonyDoctor.ps1/RepairHarmonyDoctor.ps1)
+- [Finder 菜单](<../MacOS@Extension/【MacOS】Flutter 工具/JobsFlutterToolsShared/FlutterToolsRequest/FlutterToolsRequest.swift>) · [Explorer 菜单](../WindowsOS@Extension/【WindowsOS】Flutter开发相关辅助工具/Scripts/FlutterToolsMenu.h)
+- [体检与复检](<../MacOS@Extension/【MacOS】Flutter 工具/Scripts/Tools/FlutterProjectTools.dart>) · [平台检查与修复](<../MacOS@Extension/【MacOS】Flutter 工具/Scripts/Tools/PlatformDoctor.dart>)
+- [macOS 鸿蒙修复入口](<../MacOS@Extension/【MacOS】Flutter 工具/Scripts/Tools/【MacOS】RunFlutterProject.zsh/【MacOS】RunFlutterProject.zsh>) · [Windows 鸿蒙修复入口](../WindowsOS@Extension/【WindowsOS】Flutter开发相关辅助工具/Scripts/RepairHarmonyDoctor.ps1/RepairHarmonyDoctor.ps1)

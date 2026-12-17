@@ -17,7 +17,7 @@
 | 菜单 | 执行行为 | 默认与影响 |
 | --- | --- | --- |
 | Pod Install | 将工作目录切到所选工程，向 [**Terminal**](https://support.apple.com/guide/terminal/welcome/mac) 交互 Shell 发送 `pod install`。 | 直接使用同层 `Podfile` 与工程配置，保留依赖工具原有交互。 |
-| Pod Update | 在所选工程执行 [**CocoaPods**](https://cocoapods.org/) 的 `pod update`。 | 可更新工程依赖和锁文件，保留旧脚本的 Rosetta 分支与可选 workspace 桌面快捷方式。 |
+| Pod Update | [更新脚本](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/Scripts/Tools/【MacOS】⬆️Pod_Update.command/README.md>)在所选工程直连终端。确认一次用途，Apple Silicon 通过 Rosetta 执行，Intel 另选是否执行。 | 可更新依赖和锁文件，成功后可创建桌面工作空间链接。每次执行独立传递并清理跳过标记，保留纯文本日志与命令退出码。检查网络适配时兼容同名目录与平铺脚本，实际选路由目标 Podfile 控制。 |
 | 清理 iOS/Xcode 构建产物 | 预览本工程的 `build/`、`DerivedData/` 和归属明确的默认 DerivedData `Build/` 候选。精确输入 `CLEAN` 才执行。 | 默认保留。项目源码、Pods、锁文件、其它工程的产物均在保护范围内。 |
 | 🔓 PIF解锁 | Terminal 校验所选 Xcode、当前用户及唯一 GUI 构建服务，列出路径、PID 和影响范围。直接按回车后重新核对身份，向该服务发送 `SIGTERM` 并核对退出。Xcode 按需启动构建服务，用户随后重试原操作。 | 输入任意字符（包括空格）再回车、遇到 EOF 或按 `Ctrl+C` 均取消。影响范围为匹配的 Xcode 进程内共享该服务的工作区。独立命令行构建、项目文件、缓存及配置保留，确认后单独保存日志。只在 macOS 提供。 |
 | 新建 iOS 模拟器 | 选择兼容机型和本地运行时，在终端确认后创建并启动。原生 iOS 的直接新建、运行及打包流程均从 fzf 候选省去「取消本轮」。 | 按 Esc 或 Ctrl+C 取消，子层按左方向键返回。确认页默认选中返回。新模拟器由本机 Xcode 管理，保留供后续使用。 |
@@ -31,15 +31,17 @@
 | 层 | 源码与职责 |
 | --- | --- |
 | 管理面板 | [选择器](../MacOS@Extension/Scripts/SelectFinderExtensionFeatures.swift)列出功能标识。[总管理器](../MacOS@Extension/Scripts/【MacOS】ManageFinderExtensions.zsh/【MacOS】ManageFinderExtensions.zsh)将同包勾选合成一次构建和登记。 |
-| Finder 菜单 | [FinderSync.swift](../MacOS@Extension/【MacOS】JobsIOSTools/JobsIOSToolsFinderSync/FinderSync.swift)、[工程资格检查](../MacOS@Extension/【MacOS】JobsIOSTools/JobsIOSToolsShared/IOSProjectValidator/IOSProjectValidator.swift)与[动作标识](../MacOS@Extension/【MacOS】JobsIOSTools/JobsIOSToolsShared/IOSToolsRequest/IOSToolsRequest.swift)。 |
-| 宿主与 Terminal | [启动器](../MacOS@Extension/【MacOS】JobsIOSTools/JobsIOSTools/IOSToolsLauncher/IOSToolsLauncher.swift)以安全引用传递目标。[分发器](../MacOS@Extension/【MacOS】JobsIOSTools/Scripts/Tools/【MacOS】DispatchIOSTools.zsh/【MacOS】DispatchIOSTools.zsh)校验动作、目录和随包资源。 |
-| 原生工程工具 | [工程选择与 App 定位](../MacOS@Extension/【MacOS】JobsIOSTools/Scripts/Tools/JobsIOSProject.zsh/README.md)、[设备与运行](../MacOS@Extension/【MacOS】JobsIOSTools/Scripts/Tools/JobsIOSDevices.zsh/README.md)、[导出打包](../MacOS@Extension/【MacOS】JobsIOSTools/Scripts/Tools/JobsIOSPackaging.zsh/README.md)和[模拟器创建](../MacOS@Extension/【MacOS】JobsIOSTools/Scripts/Tools/【MacOS】CreateIOSSimulator.zsh/README.md)。 |
-| PIF 解锁 | [构建服务识别、确认及退出回执](../MacOS@Extension/【MacOS】JobsIOSTools/Scripts/Tools/【MacOS】UnlockXcodePIF.zsh/README.md)。 |
+| Finder 菜单 | [FinderSync.swift](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/JobsIOSToolsFinderSync/FinderSync.swift>)、[工程资格检查](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/JobsIOSToolsShared/IOSProjectValidator/IOSProjectValidator.swift>)与[动作标识](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/JobsIOSToolsShared/IOSToolsRequest/IOSToolsRequest.swift>)。 |
+| 宿主与 Terminal | [启动器](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/JobsIOSTools/IOSToolsLauncher/IOSToolsLauncher.swift>)以安全引用传递目标。[分发器](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/Scripts/Tools/【MacOS】DispatchIOSTools.zsh/【MacOS】DispatchIOSTools.zsh>)校验动作、目录和随包资源。 |
+| 原生工程工具 | [工程选择与 App 定位](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/Scripts/Tools/JobsIOSProject.zsh/README.md>)、[设备与运行](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/Scripts/Tools/JobsIOSDevices.zsh/README.md>)、[导出打包](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/Scripts/Tools/JobsIOSPackaging.zsh/README.md>)和[模拟器创建](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/Scripts/Tools/【MacOS】CreateIOSSimulator.zsh/README.md>)。 |
+| PIF 解锁 | [构建服务识别、确认及退出回执](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/Scripts/Tools/【MacOS】UnlockXcodePIF.zsh/README.md>)。 |
 
-[Xcode 工程及安装入口](../MacOS@Extension/【MacOS】JobsIOSTools/README.md)负责构建宿主 App、扩展与随包资源。终端从已安装资源派发，后续设备与签名准备由 Xcode 工具链处理。
+[Xcode 工程及安装入口](<../MacOS@Extension/【MacOS】iOS 开发辅助工具/README.md>)负责构建宿主 App、扩展与随包资源。终端从已安装资源派发，后续设备与签名准备由 Xcode 工具链处理。
 
 ## 三、<span id="verification">验证状态</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+- 2026-12-17，源码的 Pod Update 和更新本地仓库入口已识别同名脚本包。项目的 `jobs_pod_output.rb` 在普通行、警告、进度及失败行中单独为 URL 加绿色下划线。已安装的原分发器和包装器副本配合新项目模块完成伪终端验证，旧包装器仍可能提示「未确认目标 Podfile 已接入」，不阻止工程加载模块。未重签或重新安装 Finder 扩展。Swift UIKit 基座的 FVM 路径及 iOS 缓存只读核验通过。实测 Flutter 的 stable 引用首轮 3 条路线均超时，第二轮限时由 6 秒放宽至 12 秒，HTTP 与 SOCKS 路线均在约 6.6 秒返回有效结果。两次在独立临时工程中模拟首次克隆空响应，真实 `pod update --no-repo-update` 均换路下载 Cache 7.4.0 成功，两份锁文件一致。真实 Finder 点击和基座全量更新未测。
+- 2026-12-16，Pod Update 通过分发器和伪终端验证成功、用户跳过、部分步骤跳过、失败及纯文本五种情形。Pod Install 仍由启动器直达终端。已安装的更新脚本及清单与源码一致，联合 App 严格深度验签通过，iOS 扩展保持启用。使用已安装工具副本、项目输出模块及替身命令，另验提示先于输入、单行克隆进度、终端颜色、结论去重和退出码，共 64 条断言通过。真实 Finder 点击与依赖更新待验。
 - 2026-12-04，PIF 解锁改为空回车确认。源码通过 `zsh -n`，源码与已安装脚本分别通过 7 组、95 条伪终端和信号替身断言。iOS 工具回归通过 12 组、154 条断言。
 - 本机联合 App 已定向更新 PIF 随包脚本和内外签名，宿主与扩展 inode 保留，更新过程未重启 Finder。严格深度验签、源码与随包脚本逐字节比对、已安装分发器 `--plan`、LaunchServices 唯一 URL 路由，以及 iOS 工具和固定菜单扩展的启用登记及现有进程路径均通过。真实 Finder 菜单点击尚待复测，本轮 PIF 回归使用替身信号。
 - 2026-12-04 首版，PIF 解锁的伪终端和进程替身回归通过 7 项、89 条断言，覆盖当前用户、现代与兼容构建服务、GUI／命令行归属、忙碌、取消、PID 复用和停止超时。iOS 工具回归通过 12 项、154 条断言。Objective-C、Swift UIKit 和 SwiftUI 项目均通过只读分发检查。
