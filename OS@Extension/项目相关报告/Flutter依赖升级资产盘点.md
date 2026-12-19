@@ -2,7 +2,18 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、入口与执行](#jobs-toc-heading-2)
+- [二、依赖分组与升级范围](#jobs-toc-heading-3)
+- [三、源码与验证](#jobs-toc-heading-4)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -10,7 +21,7 @@
 
 适用范围为 macOS Finder、Windows 文件资源管理器和 macOS Sourcetree 的 Flutter 工程右键菜单。Finder 与 Explorer 终端提示及成功输出于 2026-12-11 复核。
 
-## 一、入口与执行
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、入口与执行</span><!-- jobs-toc:heading-end -->
 
 | 入口 | 行为 | 默认、持久化与生命周期 |
 | --- | --- | --- |
@@ -19,7 +30,7 @@
 | [macOS Sourcetree](<../../JobsCommand@SourceTree/SourceTree@MacOS/【MacOS@SourceTree】⬆️升级 Flutter 项目依赖.command/README.md>) | 仓库右键 → 自定义操作 → 升级 Flutter 项目依赖。先验证 `$REPO` 根的 `dependencies.flutter.sdk: flutter`，不向子目录搜索。通过后在 Terminal 打开全部依赖升级计划。 | 通过 Sourcetree 当前用户动作配置持久化。普通 Git、纯 Dart 与坏清单直接跳过。Terminal 复核工程、使用随包升级脚本，显示分组升级计划，提示整段红色加粗，直接回车执行。其它输入或 EOF 取消。 |
 | Finder／Explorer 全部或单组升级 | 启动后显示选中工程、依赖计划和跳过原因。支持样式的交互终端整行红色加粗提示精确输入 `YES`，回车、其它输入或 EOF 取消。每组以 `====================` 分隔，子组也有独立标题。 | 带确认的运行在工程 `.dart_tool` 持有互斥锁。命令原始输出实时显示，脚本的 `[完成]` 行与汇总中的已完成数量使用绿色加粗。纯文本模式保留相同文字。全部升级中单组失败后继续其它组，最终退出码为非零。确认只用于本次运行。 |
 
-## 二、依赖分组与升级范围
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、依赖分组与升级范围</span><!-- jobs-toc:heading-end -->
 
 | 日志组 | 检测来源 | 实际行为 |
 | --- | --- | --- |
@@ -32,7 +43,7 @@
 
 截图工程只读预检发现 Pub、Android Gradle、Android Bundler、iOS 与 macOS CocoaPods、iOS Xcode Swift Package，以及本地 OCR 插件两处 Cargo 清单。
 
-## 三、源码与验证
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、源码与验证</span><!-- jobs-toc:heading-end -->
 
 - macOS 使用 [Finder 菜单](<../MacOS@Extension/【MacOS】Flutter 工具/JobsFlutterToolsFinderSync/FinderSync.swift>)、[Terminal 分发器](<../MacOS@Extension/【MacOS】Flutter 工具/Scripts/Tools/【MacOS】DispatchFlutterTools.zsh/【MacOS】DispatchFlutterTools.zsh>)和[随包 Dart 脚本](<../MacOS@Extension/【MacOS】Flutter 工具/Scripts/Tools/DependencyUpgrade/FlutterDependencyUpgrade.dart>)。隔离 Debug 构建、资源字节核对、宿主与扩展严格签名校验通过。Finder 菜单和宿主运输通过 1,334 条断言，分发器通过 15 条隔离断言。本机 Finder 仍需部署新构建后核验。
 - Windows 使用 [Explorer 菜单表](../WindowsOS@Extension/【WindowsOS】Flutter开发相关辅助工具/Scripts/FlutterToolsMenu.h)、[CMD 动作模块](../WindowsOS@Extension/【WindowsOS】Flutter开发相关辅助工具/Scripts/Action.psm1)和[随包 Dart 脚本](../WindowsOS@Extension/【WindowsOS】Flutter开发相关辅助工具/Scripts/DependencyUpgrade/FlutterDependencyUpgrade.dart)。C++ 菜单结构检查、PowerShell 选择器 160 条断言、打包与分发 221 条断言通过。7 项动作在隔离路径中复核参数、FVM 优先级和退出码。实际 Windows Explorer、Windows PowerShell 5.1 与 CMD 批处理工具执行待验。
