@@ -18,6 +18,7 @@
 - [六、Git 父／子仓管理面板](#submodule-scripts)
   - [【MacOS】🧩Git仓库管理.command](#jobs-toc-heading-8)
   - [【Windows】🧩Git仓库管理.cmd](#jobs-toc-heading-9)
+  - [6.3、文档目录过滤器](#%E6%96%87%E6%A1%A3%E7%9B%AE%E5%BD%95%E8%BF%87%E6%BB%A4%E5%99%A8)
 - [七、目录结构](#repository-layout)
 - [八、缓存与构建产物清理入口](#cache-cleanup)
 - [九、跨平台脚本审计](#script-audit)
@@ -25,15 +26,28 @@
 </details>
 <!-- jobs-toc:end -->
 
-[本次脚本统一审查](./项目相关报告/脚本统一审查.md)。
+[本次脚本统一审查](./.项目相关报告/脚本统一审查.md)。
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：126（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+JobsGenesis 是 Jobs 自维护的开发与系统工具集合，覆盖 Git 子模块管理、Flutter / iOS 工程、系统配置、文件与媒体处理、Python 桌面工具和桌面右键扩展。
+
 **最低支持系统：** [**Windows**](https://www.microsoft.com/windows) **10 64 位（x64）**。这是当前最低支持目标；具体最低 build 尚未锁定，完整实机兼容性仍待验证。
 
-JobsGenesis 是 Jobs 自维护的开发与系统工具集合，覆盖 Git 子模块管理、Flutter / iOS 工程、系统配置、文件与媒体处理、Python 桌面工具和桌面右键扩展。先按下表选择功能，再阅读对应目录的 README 和脚本运行时自述。
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与交互约定 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+先按下表选择功能，再阅读对应目录的 README 和脚本运行时自述。
 
 **平台与版本边界：** `WindowsOS/`、[**Windows**](https://www.microsoft.com/windows) 打包入口和 `.exe` 仅表示平台，不代表 XP 至 Windows 11 全版本兼容。[右键扩展](./OS@Extension/WindowsOS@Extension/README.md#windows-compatibility)以 Windows 10 / 11 为目标，要求 [**Windows PowerShell**](https://learn.microsoft.com/powershell/) 5.1 Desktop；[Python 桌面工具](./JobsPythonTools.py/README.md#windows-compatibility)多数采用 [**Qt 6**](https://doc.qt.io/qt-6/)，以 Windows 10 / 11 x64 为目标。旧系统、32 位和 ARM64 的限制分别见对应说明；目标系统及依赖要求不等于已经通过实机验收。
+
+- 本仓 Git 配置统一在[隐藏源码目录中的 Python 管理面板](./.Git仓库管理/README.md)操作；根目录仅保留 MacOS / Windows 相对路径启动入口。
+- GUI 启动只读取仓库状态；选择子仓和功能、预览计划，再明确确认才写入。下载可能联网，对齐指针会修改所选 gitlink 的暂存区。
+- 日志显示实际执行结果；取消不会撤销已完成步骤。源码与本机产物、另一端待验状态见[资产盘点](./.项目相关报告/Git父子仓管理-界面资产盘点.md)。
+- 各子仓原有脚本继续遵循自己的内置自述、确认与依赖规则；本面板不替代其独立功能。
+
+## 二、<span id="feature-navigation">功能分类与入口导航</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 根目录功能 | 具体可以做什么 | 输入与结果 |
 | --- | --- | --- |
@@ -42,38 +56,6 @@ JobsGenesis 是 Jobs 自维护的开发与系统工具集合，覆盖 Git 子模
 | [跨平台脚本审计](#script-audit) | 对 Shell、Python、JavaScript、PowerShell 做语法检查，标明无法验证的文件 | 默认只输出终端结果；可指定扫描目录、并发数、严格模式及 JSON 报告 |
 
 各工具分类的功能范围与入口见[功能导航](#feature-navigation)，真实目录关系见[目录结构](#repository-layout)。本仓直接维护的脚本由本页说明，子仓独立功能在其就近 README 展开参数、交互、产物和限制。
-
-<strong id="submodule-quick-look">当前子仓配置：跟随父仓所在平台</strong>
-
-本仓通过 [.gitmodules](./.gitmodules) 管理 10 个直接子仓；`OS@Extension/` 是分类目录，其中两个扩展仓仍直接属于本父仓。`path` 是本地目录，`url` 使用真实远端仓名，例如：
-
-```ini
-[submodule "SourceTree.command"]
-    path = JobsCommand@SourceTree
-    url = ../SourceTree.sh.git
-    branch = main
-```
-
-| 父仓地址 | 该子仓解析地址 |
-| --- | --- |
-| `https://github.com/JobsKits/JobsGenesis.git` | `https://github.com/JobsKits/SourceTree.sh.git` |
-| `https://gitee.com/JobsGo/JobsGenesis.git` | `https://gitee.com/JobsGo/SourceTree.sh.git` |
-| `ssh://git@git.example.com:2222/team/JobsGenesis.git` | `ssh://git@git.example.com:2222/team/SourceTree.sh.git` |
-
-前两行对应 [**GitHub**](https://github.com) / [**Gitee**](https://gitee.com)；第三行仅为自建服务的解析示例。目标平台必须已存在对应仓库及父仓引用的提交。新面板保留已有 URL、分支和扩展字段，不自动替换平台、协议或来源；例外见[多平台检查报告](./Git子模块多平台检查报告.md#exceptions)。
-
-<strong id="markdown-toc-sync">文档目录过滤器</strong>
-
-本地编辑保留 `[toc]`，现有 [**Git**](https://git-scm.com/) 过滤器按精确清单转换已登记文档。需要配置或修复时使用[独立目录配置工具](./JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/README.md)。Git 管理面板不安装全局过滤器或其它开发环境。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与交互约定 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-- 本仓 Git 配置统一在[隐藏源码目录中的 Python 管理面板](./.Git仓库管理/README.md)操作；根目录仅保留 MacOS / Windows 相对路径启动入口。
-- GUI 启动只读取仓库状态；选择子仓和功能、预览计划，再明确确认才写入。下载可能联网，对齐指针会修改所选 gitlink 的暂存区。
-- 日志显示实际执行结果；取消不会撤销已完成步骤。源码与本机产物、另一端待验状态见[资产盘点](./项目相关报告/Git父子仓管理-界面资产盘点.md)。
-- 各子仓原有脚本继续遵循自己的内置自述、确认与依赖规则；本面板不替代其独立功能。
-
-## 二、<span id="feature-navigation">功能分类与入口导航</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 功能目录 | 功能覆盖 | 运行入口 |
 | --- | --- | --- |
@@ -124,6 +106,25 @@ Homebrew 的发现、健康检查、安装路径选择与复检均封装在每�
 
 ## 六、<span id="submodule-scripts">Git 父／子仓管理面板</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+<strong id="submodule-quick-look">当前子仓配置：跟随父仓所在平台</strong>
+
+本仓通过 [.gitmodules](./.gitmodules) 管理 10 个直接子仓；`OS@Extension/` 是分类目录，其中两个扩展仓仍直接属于本父仓。`path` 是本地目录，`url` 使用真实远端仓名，例如：
+
+```ini
+[submodule "SourceTree.command"]
+    path = JobsCommand@SourceTree
+    url = ../SourceTree.sh.git
+    branch = main
+```
+
+| 父仓地址 | 该子仓解析地址 |
+| --- | --- |
+| `https://github.com/JobsKits/JobsGenesis.git` | `https://github.com/JobsKits/SourceTree.sh.git` |
+| `https://gitee.com/JobsGo/JobsGenesis.git` | `https://gitee.com/JobsGo/SourceTree.sh.git` |
+| `ssh://git@git.example.com:2222/team/JobsGenesis.git` | `ssh://git@git.example.com:2222/team/SourceTree.sh.git` |
+
+前两行对应 [**GitHub**](https://github.com) / [**Gitee**](https://gitee.com)；第三行仅为自建服务的解析示例。目标平台必须已存在对应仓库及父仓引用的提交。新面板保留已有 URL、分支和扩展字段，不自动替换平台、协议或来源；例外见[多平台检查报告](./Git子模块多平台检查报告.md#exceptions)。
+
 ### <span id="jobs-toc-heading-8" data-jobs-toc="v2">[【MacOS】🧩Git仓库管理.command](./【MacOS】🧩Git仓库管理.command)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 打开本仓 Python 管理面板，集中处理子模块下载、父仓引用和 `.gitmodules` 登记。
@@ -138,11 +139,17 @@ Homebrew 的发现、健康检查、安装路径选择与复检均封装在每�
 
 - 通过 Windows 原生入口按相对清单定位本平台 EXE，并传入当前仓库。
 - 尚无本平台产物时显示构建指引，不借 MacOS 包冒充 Windows 成品。
-- 与 MacOS 共用源码、十语言及三种主题；本轮 Windows 实机状态另见[资产盘点](./项目相关报告/Git父子仓管理-界面资产盘点.md)。
+- 与 MacOS 共用源码、十语言及三种主题；本轮 Windows 实机状态另见[资产盘点](./.项目相关报告/Git父子仓管理-界面资产盘点.md)。
 
 <strong id="readonly-submodule-mode">下载依据与旧入口差异</strong>
 
 默认勾选“跟随远端分支最新提交”和递归；取消前一项时按父仓记录的固定提交下载。新面板不拉取入口父仓、不自动舍弃本地修改、不继承旧脚本自动提交开关；完整功能和当前限制见[面板说明](./.Git仓库管理/README.md#operations)。本仓只保留当前 GUI 作为 Git 管理入口，不保留可运行的旧终端后端。
+
+### 6.3、<span id="文档目录过滤器">文档目录过滤器</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+<strong id="markdown-toc-sync">文档目录过滤器</strong>
+
+本地编辑保留 `[toc]`，现有 [**Git**](https://git-scm.com/) 过滤器按精确清单转换已登记文档。需要配置或修复时使用[独立目录配置工具](./JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/README.md)。Git 管理面板不安装全局过滤器或其它开发环境。
 
 ## 七、<span id="repository-layout">目录结构</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -164,7 +171,7 @@ Homebrew 的发现、健康检查、安装路径选择与复检均封装在每�
 | [OS@Extension/WindowsOS@Extension/](./OS@Extension/WindowsOS@Extension/README.md) | Windows 资源管理器右键扩展及组合安装入口，一级功能目录以 `【WindowsOS】` 开头。远端仓名为 `WindowsOS_Extension`。 |
 | [.gitmodules](./.gitmodules) | 子仓路径、克隆地址和跟踪分支登记。 |
 | [隐藏源码目录](./.Git仓库管理/README.md) | Python 源码、平台构建入口、本机产物与旧版源码归档；根平台启动器使用相对路径。 |
-| [项目相关报告/](./项目相关报告/Git父子仓管理-界面资产盘点.md) | GUI 资产盘点、当前验证状态及其它仓库维护报告。 |
+| [.项目相关报告/](./.项目相关报告/Git父子仓管理-界面资产盘点.md) | GUI 资产盘点、当前验证状态及其它仓库维护报告。 |
 | [🔎审计脚本.py](./🔎审计脚本.py) | 独立跨平台审计入口，默认只输出终端结果；参数见[第九章](#script-audit)。 |
 | [Tests/](./Tests/README.md) | 隔离回归测试源码及留存报告；审计脚本运行时不依赖此目录，也不自动生成它。 |
 | [Git子模块多平台检查报告.md](./Git子模块多平台检查报告.md) | 多平台配置、例外与静态验证记录。 |

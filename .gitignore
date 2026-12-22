@@ -1,138 +1,85 @@
-                 
-# Xcode 上传到Github的忽略文件
-=============================================================
+# JobsGenesis 父仓忽略开发机状态与构建产物。子模块在各自的工作树内维护忽略规则。
 
-# For Xcode
+# 旧版 Xcode 的个人检出信息和窗口布局。保留四种团队默认配置。
+*.xcscmblueprint
+*.xccheckout
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
 
-# 与Xcode 8和更早版本的兼容性（忽略不需要从Xcode 9开始）
-* .xcscmblueprint
-* .xccheckout
-
-# 与Xcode 3及更早版本的兼容性（忽略不需要从Xcode 4开始）
-
-* .pbxuser
-！default.pbxuser
-
-* .mode1v3
-！default.mode1v3
-
-* .mode2v3
-！default.mode2v3
-
-* .perspectivev3
-！default.perspectivev3
-
-xcuserdata /
+# 个人工作区及调试状态留在本机，保留默认工作区和团队共享的 Scheme。
+*.xcworkspace
+!default.xcworkspace
+xcuserdata/
+*.xcuserdata
 *.xcuserdatad
 *.xcuserstate
-
-.DS_Store
-*.DS_Store
-build/*.pbxuser!default.pbxuser
-
-*.mode1v3!default.mode1v3
-*.mode2v3!default.mode2v3
-
-*.perspectivev3!default.perspectivev3
-*.xcworkspace!default.xcworkspace
-*.xcuserdata
-
-profile*.moved-aside
-DerivedData.idea/
-
 *.xcscheme
+!**/xcshareddata/xcschemes/*.xcscheme
 *.xcsche
-
 *.xcbkptlist
+profile*.moved-aside
 
+# 构建目录、头文件映射和本机 IDE 设置。
+DerivedData/
+.idea/
+build/
 *.hmap
 
-=============================================================
-
-# Xcode 编译环节的中间件、类库文件
-*.a!lib.a # 忽略所有 .a 结尾的文件，但 lib.a 除外
-*.o,
-*.lo,
-*.la,
-*.al,
-.libs,
-*.so,
+# 静态库与编译中间文件可重建，保留工程约定随源码分发的 lib.a。
+*.a
+!lib.a
+*.o
+*.lo
+*.la
+*.al
+.libs/
+*.so
 *.so.[0-9]*
 
-=============================================================
+# iOS 安装包和调试符号单独归档。
+*.ipa
+*.dSYM.zip
+*.dSYM
 
-# 其他
-*.pyc,
-*.pyo,
-*.rej,
-*~,
-#*#,
-.#*,
+# Finder 元数据、Python 字节码、补丁残留和编辑器备份。
+.DS_Store
+*.DS_Store
+*.pyc
+*.pyo
+*.rej
+*~
+\#*#
+.#*
 .*.swp
 
-/TODO     # 仅仅忽略项目根目录下的 TODO 文件，不包括 subdir/TODO          
-build/    # 忽略 build/ 目录下的所有文件                        
-doc/*.txt # 会忽略 doc/notes.txt 但不包括 doc/server/arch.txtii
+# 只匹配仓库根的 TODO 和 doc 直属的文本文件，子目录同名文件不受影响。
+/TODO
+/doc/*.txt
 
-=============================================================
-
-# 应用程序包装
-* .ipa
-# 具有调试信息的目标文件
-* .dSYM.zip
-* .dSYM
-
-=============================================================
-
-# git
-.git
-
-=============================================================
-
-# fastlane
-#
-# It is recommended to not store the screenshots in the git repo. Instead, use fastlane to re-generate the
-# screenshots whenever they are needed.
-# For more information about the recommended setup visit:
-# https://docs.fastlane.tools/best-practices/source-control/#source-control
-
+# fastlane 生成的报告、截图与测试结果。
 fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots
 fastlane/test_output
 
-=============================================================
-
-# Code Injection
-#
-# After new code Injection tools there's a generated folder /iOSInjectionProject
-# https://github.com/johnno1962/injectionforxcode
-
+# 代码注入工具、Carthage 和 CocoaPods 的本地输出。
 iOSInjectionProject/
-
-=============================================================
-
-# Carthage
-#
-# Add this line if you want to avoid checking in source code from Carthage dependencies.
-# Carthage/Checkouts
-
 Carthage/Build
-
-=============================================================
-
-# If you use cocoa pod
 Pods
+
+# 保留父仓原有的锁文件规则，适用于所有以 .lock 结尾的文件。
 *.lock
 
-# 子模块独立管理配置
-# 忽略子模块的临时文件和状态
+# 一级目录中的隐藏配置默认留在本机，单独放行项目自己的 Git 忽略规则。
+.git
 */.*
+!*/.gitignore
+# 系统扩展的资产盘点随父仓管理，仅放行这一层报告目录。
+!/OS@Extension/.项目相关报告/
 */.git/
-
-# 独立Git仓库目录（非子模块）
-# 这些目录包含完整的Git仓库，可在Sourcetree中独立管理
-
-# 独立Git仓库目录（非子模块）
-# 这些目录包含完整的Git仓库，可在Sourcetree中独立管理
-

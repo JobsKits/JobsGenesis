@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="zh-Hans" style="--accent:#a04519;--spark:#ff9e42;--wash:255,238,215">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在 Finder 和 Windows 资源管理器里右键执行文件、Git 和移动开发操作。支持 Rust、Java、Go、C++、C、Ruby、Python 项目的工具链体检、运行和测试。">
+<meta name="color-scheme" content="light dark">
+<title>OS@Extension · 常用操作，就在右键菜单</title>
+<link rel="icon" href="./Preview.png">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+<script src="./Scene.runtime.js" defer></script>
+<link rel="stylesheet" href="./workflows.css">
+<script src="./navigation.js" defer></script>
+<script src="./diagram-viewport.js" defer></script>
+<script src="./WorkflowData.js" defer></script>
+<script src="./workflows.js" defer></script>
+</head>
+<body id="top" data-model="folder">
+<!-- Apple silhouette from https://thesvg.org/icon/apple (mono, CC0-1.0) -->
+<svg class="platform-marks" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="apple-mark" viewBox="0 0 24 24">
+    <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+  </symbol>
+  <symbol id="windows-mark" viewBox="0 0 24 24">
+    <path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/>
+  </symbol>
+</svg>
+<header>
+<div class="masthead">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true">⌘</span>OS@Extension</a>
+<nav id="sections" aria-label="OS@Extension">
+  <a href="#tools" data-word="0">功能目录</a>
+  <a href="#files" data-category="0">文件操作</a>
+  <a href="#git" data-category="1">Git 仓库</a>
+  <a href="#mobile" data-category="2">移动开发</a>
+  <a href="#languages" data-category="3">编程语言开发辅助工具</a>
+  <a href="#guide">让菜单出现在正确的位置</a>
+  <a href="#screenshots" data-term="panelTitle">管理面板</a>
+  <a href="#reorder" data-term="reorderTitle">调整组内顺序</a>
+  <a href="#finder-order" data-term="finderOrderTitle">MacOS 菜单顺序</a>
+  <a href="#cleanup" data-term="duringCleanupTitle">卸载与清理</a>
+  <div class="flow-shortcuts">
+    <a href="#workflows" data-flow="heading">脚本工作流</a>
+    <button id="show-groups" aria-label="全部分组" aria-controls="flow-groups" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="flow-groups" hidden></div>
+  </div>
+</nav>
+<div class="marks">
+    <button class="control nav-toggle" aria-expanded="false" aria-controls="sections" aria-label="导航"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="repository" href="https://github.com/JobsKits/JobsGenesis/tree/main/OS@Extension" target="_blank" rel="noopener">GitHub ↗</a>
+    <label class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg><select id="theme" aria-label="主题" data-label="5"><option value="auto">跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option><option value="glass">液态玻璃</option></select></label>
+    <label class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="language" aria-label="语言" data-label="6"><option value="auto">🌐 跟随系统</option><option value="zh">🇨🇳 简体中文</option><option value="tw">🇨🇳 繁體中文</option><option value="bo">🇨🇳 བོད་ཡིག</option><option value="en">🇬🇧 English</option><option value="ja">🇯🇵 日本語</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="ru">🇷🇺 Русский</option><option value="ko">🇰🇷 한국어</option></select></label>
+  </div>
+</div>
+</header>
+<main>
+<section class="intro">
+  <div>
+    <div class="eyebrow">FINDER  +  EXPLORER</div>
+    <h1 class="lead">常用操作，<br><span>就在右键菜单</span></h1>
+    <p id="summary">在 Finder 和 Windows 资源管理器里选中文件或目录，就能找到适合当前对象的快捷操作。</p>
+    <div class="actions">
+      <a class="key" href="#tools"><span data-word="0">功能目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+      <a class="key secondary" href="#guide"><span data-word="1">查看安装说明</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+    </div>
+  </div>
+  <div class="viewer">
+    <div class="orbit"></div>
+    <img src="./Preview.png" alt="">
+    <canvas tabindex="0" role="button" aria-keyshortcuts="Enter Space ArrowLeft ArrowRight Home" data-label="10" aria-label="点按橙色右键切换分类 · 拖动旋转"></canvas>
+    <div class="track"><span><b class="selected-label" aria-live="polite"></b><span data-word="10">点按橙色右键切换分类 · 拖动旋转</span></span>
+      <button class="control restore" data-label="9" aria-label="复位"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+    </div>
+  </div>
+</section>
+<section id="tools">
+  <div class="bar">
+    <h2><span data-word="0">功能目录</span><output aria-live="polite">20 / 20</output></h2>
+    <label class="finder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 5.6 5.6"/></svg><input type="search" data-label="3" aria-label="搜索名称或用途" placeholder="搜索名称或用途"><kbd>/</kbd></label>
+  </div>
+  <div class="group"><button class="chip" type="button" aria-pressed="true" data-word="2">全部</button><button type="button" class="chip" id="files" aria-pressed="false">文件操作</button><button type="button" class="chip" id="git" aria-pressed="false">Git 仓库</button><button type="button" class="chip" id="mobile" aria-pressed="false">移动开发</button><button type="button" class="chip" aria-pressed="false">编程语言</button></div>
+  <div class="entries">
+  <article class="item" data-group="0" data-zh="复制绝对路径" data-alt="Copy the absolute path" data-search="Copy path 复制绝对路径 Copy the absolute path MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#ec8f1f"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="18" height="22" rx="3" fill="#df7a15"/><rect x="6" y="6" width="14" height="18" rx="2" fill="#fff6df"/><rect x="9" y="1" width="8" height="7" rx="2" fill="#ffb83c"/><path stroke="#e78b16" stroke-width="2" d="M9 12h7M9 16h3"/><circle cx="20" cy="20" r="7" fill="#0ba186"/><path stroke="#fff" stroke-width="2" d="M17 20l2 2 4-5"/></svg></span><div><h3>Copy path</h3><p>复制绝对路径</p></div></div>
+    <div class="platform-actions">
+      <a href="https://github.com/JobsKits/MacOS_Extension/tree/main/%E3%80%90MacOS%E3%80%91%E5%A4%8D%E5%88%B6%E7%BB%9D%E5%AF%B9%E8%B7%AF%E5%BE%84" target="_blank" rel="noopener"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+      <a href="https://github.com/JobsKits/WindowsOS_Extension/tree/main/%E3%80%90WindowsOS%E3%80%91%E5%A4%8D%E5%88%B6%E7%BB%9D%E5%AF%B9%E8%B7%AF%E5%BE%84" target="_blank" rel="noopener"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+    </div>
+  </article>
+  <article class="item" data-group="0" data-zh="打开 README.md" data-alt="Read the project documentation" data-search="Open README 打开 README.md Read the project documentation MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#337fd6"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#2f78d2" d="M1 5q7-3 13 1v19q-6-4-13-1z"/><path fill="#109ebc" d="M27 5q-7-3-13 1v19q6-4 13-1z"/><path stroke="#daedff" stroke-width="1.6" d="M5 10q3-1 6 .5M5 14q3-1 6 .5M5 18q3-1 6 .5M18 10q3-1.5 5-.5M18 14q3-1.5 5-.5"/><path fill="#ffca52" d="M20 3h4v9l-2-2-2 2z"/></svg></span><div><h3>Open README</h3><p>打开 README.md</p></div></div>
+    <div class="platform-actions">
+      <a href="https://github.com/JobsKits/MacOS_Extension/tree/main/%E3%80%90MacOS%E3%80%91%E6%89%93%E5%BC%80%20README.md" target="_blank" rel="noopener"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+      <a href="https://github.com/JobsKits/WindowsOS_Extension/tree/main/%E3%80%90WindowsOS%E3%80%91%E6%89%93%E5%BC%80%20README.md" target="_blank" rel="noopener"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+    </div>
+  </article>
+  <article class="item" data-group="0" data-zh="导出 Mermaid 图" data-alt="Export a diagram" data-search="Mermaid 导出 Mermaid 图 Export a diagram MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#e75092"><svg viewBox="0 0 28 28" aria-hidden="true"><path stroke="#a44eab" stroke-width="2.4" d="M14 7v7m-9 5v-5h18v5"/><rect x="8" y="2" width="12" height="8" rx="2.5" fill="#e53386"/><rect x="0.5" y="18" width="10" height="8" rx="2.5" fill="#9147d4"/><rect x="17.5" y="18" width="10" height="8" rx="2.5" fill="#ff765c"/></svg></span><div><h3>Mermaid</h3><p>导出 Mermaid 图</p></div></div>
+    <div class="platform-actions">
+      <a href="https://github.com/JobsKits/MacOS_Extension/tree/main/%E3%80%90MacOS%E3%80%91%E5%AF%BC%E5%87%BA%20Mermaid%20%E5%9B%BE" target="_blank" rel="noopener"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+      <a href="https://github.com/JobsKits/WindowsOS_Extension/tree/main/%E3%80%90WindowsOS%E3%80%91%E5%AF%BC%E5%87%BA%20Mermaid%20%E5%9B%BE" target="_blank" rel="noopener"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+    </div>
+  </article>
+  <article class="item" data-group="0" data-zh="文件分卷合并 ／ 拆分" data-alt="Split files or join volumes" data-search="File volumes 文件分卷合并 ／ 拆分 Split files or join volumes MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#e88419"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="4" width="11" height="21" rx="2.3" fill="#f69929"/><rect x="15" y="4" width="11" height="21" rx="2.3" fill="#da681d"/><path stroke="#ffe6a3" stroke-width="1.8" d="M5 9h5M18 9h5M5 13h5M18 13h5"/><path stroke="#fff" stroke-width="2.5" d="M6 20h3M19 20h3"/></svg></span><div><h3>File volumes</h3><p>文件分卷合并 ／ 拆分</p></div></div>
+    <div class="platform-actions">
+      <a href="https://github.com/JobsKits/MacOS_Extension/blob/main/%E3%80%90MacOS%E3%80%91%E7%94%A8%E7%BB%88%E7%AB%AF%E6%89%93%E5%BC%80/README.md#file-volumes" target="_blank" rel="noopener"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+      <a href="https://github.com/JobsKits/WindowsOS_Extension/tree/main/%E3%80%90WindowsOS%E3%80%91%E6%96%87%E4%BB%B6%E5%88%86%E5%8D%B7%E5%90%88%E5%B9%B6%20%EF%BC%8F%20%E6%8B%86%E5%88%86" target="_blank" rel="noopener"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+    </div>
+  </article>
+  <article class="item" data-group="1" data-zh="仅创建GitHub远程仓库" data-alt="Create an empty remote repository" data-search="GitHub 仅创建GitHub远程仓库 Create an empty remote repository MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#6d52dc"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="2" width="19" height="24" rx="3" fill="#6547bb"/><rect x="6" y="20" width="16" height="4" rx="1" fill="#d6c5ff"/><rect x="7" y="4" width="4" height="10" rx="1" fill="#aa91fc"/><circle cx="20" cy="19" r="7.5" fill="#0f9c7c"/><path stroke="#fff" stroke-width="2.3" d="M16.5 19h7m-3.5-3.5v7"/></svg></span><div><h3>GitHub</h3><p>仅创建GitHub远程仓库</p></div></div>
+    <div class="platform-actions">
+      <button type="button" aria-haspopup="dialog" data-local="../MacOS@Extension/【MacOS】仅创建GitHub远程仓库/README.md"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" aria-haspopup="dialog" data-local="../WindowsOS@Extension/【WindowsOS】仅创建GitHub远程仓库/README.md"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <template><p data-zh="选中一个文件夹，右键选择「仅创建 GitHub 远程仓库」。确认登录账号和仓库名后创建空仓库。本地文件不会上传。" data-en="Select a folder and choose the GitHub action. Check the account and name before creating an empty repository. No local files are uploaded."></p></template>
+  </article>
+  <article class="item" data-group="1" data-zh="创建GitHub仓库并同步" data-alt="Create a repository and sync local files" data-search="Git sync 创建GitHub仓库并同步 Create a repository and sync local files MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#ef6131"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#f25b34" d="M12 2q2-2 4 0l10 10q2 2 0 4L16 26q-2 2-4 0L2 16q-2-2 0-4z"/><path stroke="#fff" stroke-width="2" d="M11 8v12m0-8q0 4 7 1V9"/><circle cx="11" cy="8" r="2.2" fill="#fff"/><circle cx="11" cy="20" r="2.2" fill="#fff"/><circle cx="18" cy="9" r="2.2" fill="#fff"/></svg></span><div><h3>Git sync</h3><p>创建GitHub仓库并同步</p></div></div>
+    <div class="platform-actions">
+      <button type="button" aria-haspopup="dialog" data-local="../MacOS@Extension/【MacOS】创建GitHub仓库并同步/README.md"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" aria-haspopup="dialog" data-local="../WindowsOS@Extension/【WindowsOS】创建GitHub仓库并同步/README.md"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <template><p data-zh="选中尚未初始化 Git 的项目文件夹，右键选择「创建 GitHub 仓库并同步」。先核对公开范围、将要提交的文件和远端地址，再决定是否推送。" data-en="Select a project without a Git repository. Choose the create and sync action. Check visibility, files and destination before pushing."></p></template>
+  </article>
+  <article class="item" data-group="1" data-zh="配置 Git 过滤器" data-alt="Configure repository filters" data-search="Git filters 配置 Git 过滤器 Configure repository filters MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#5274df"><svg viewBox="0 0 28 28" aria-hidden="true"><path stroke="#3455af" stroke-width="2.5" d="M3 6h22M3 14h22M3 22h22"/><circle cx="9" cy="6" r="3.7" fill="#ed6c43"/><circle cx="19" cy="14" r="3.7" fill="#2ba493"/><circle cx="12" cy="22" r="3.7" fill="#8067ea"/></svg></span><div><h3>Git filters</h3><p>配置 Git 过滤器</p></div></div>
+    <div class="platform-actions">
+      <button type="button" aria-haspopup="dialog" data-local="../MacOS@Extension/【MacOS】配置 Git 过滤器/README.md"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" aria-haspopup="dialog" data-local="../WindowsOS@Extension/【WindowsOS】配置 Git 过滤器/README.md"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <template><p data-zh="右键选中项目文件夹，选择「配置 Git 过滤器」。在终端核对目标和已有配置。只有希望覆盖已有配置时才输入 YES。" data-en="Choose the Git filter action on your project folder. Check the destination and existing configuration in the terminal before confirming any replacement."></p></template>
+  </article>
+  <article class="item" data-group="1" data-zh="打开 Git 远程地址" data-alt="Open a Git remote in the browser" data-search="Open remote 打开 Git 远程地址 Open a Git remote in the browser MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#4476ec"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="7" width="19" height="19" rx="4" fill="#3466de"/><rect x="5" y="10" width="13" height="13" rx="2" fill="#a5d9ff"/><path stroke="#fff" stroke-width="4.5" d="M10 18 21 7"/><path stroke="#1659bf" stroke-width="3" d="M11 17 24 4M16 4h8v8"/></svg></span><div><h3>Open remote</h3><p>打开 Git 远程地址</p></div></div>
+    <div class="platform-actions">
+      <a href="https://github.com/JobsKits/MacOS_Extension/tree/main/%E3%80%90MacOS%E3%80%91%E6%89%93%E5%BC%80%20Git%20%E8%BF%9C%E7%A8%8B%E5%9C%B0%E5%9D%80" target="_blank" rel="noopener"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+      <a href="https://github.com/JobsKits/WindowsOS_Extension/tree/main/%E3%80%90WindowsOS%E3%80%91%E6%89%93%E5%BC%80%20Git%20%E8%BF%9C%E7%A8%8B%E5%9C%B0%E5%9D%80" target="_blank" rel="noopener"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+    </div>
+  </article>
+  <article class="item" data-group="1" data-zh="复制 Git 远程地址" data-alt="Copy the Git remote URL" data-search="Copy remote 复制 Git 远程地址 Copy the Git remote URL MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#8b59db"><svg viewBox="0 0 28 28" aria-hidden="true"><path stroke="#8050d3" stroke-width="3.3" d="M12 20l-2 2a5 5 0 0 1-7-7l5-5a5 5 0 0 1 7 0"/><path stroke="#cb4bb5" stroke-width="3.3" d="M16 8l2-2a5 5 0 0 1 7 7l-5 5a5 5 0 0 1-7 0"/><path stroke="#5845c7" stroke-width="2.8" d="M10 18l8-8"/></svg></span><div><h3>Copy remote</h3><p>复制 Git 远程地址</p></div></div>
+    <div class="platform-actions">
+      <a href="https://github.com/JobsKits/MacOS_Extension/tree/main/%E3%80%90MacOS%E3%80%91%E5%A4%8D%E5%88%B6%20Git%20%E8%BF%9C%E7%A8%8B%E5%9C%B0%E5%9D%80" target="_blank" rel="noopener"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+      <a href="https://github.com/JobsKits/WindowsOS_Extension/tree/main/%E3%80%90WindowsOS%E3%80%91%E5%A4%8D%E5%88%B6%20Git%20%E8%BF%9C%E7%A8%8B%E5%9C%B0%E5%9D%80" target="_blank" rel="noopener"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+    </div>
+  </article>
+  <article class="item" data-group="2" data-zh="Flutter 项目体检" data-alt="Check your Flutter project" data-search="Flutter Flutter 项目体检 Check your Flutter project MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#159bea"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#1c84db" d="M16 2h9L9 18l-5-5z"/><path fill="#54cafa" d="M16 2h9L14 13H4z"/><path fill="#133f95" d="M14 17l10 9h-9l-5-5z"/><path fill="#04a9eb" d="M17 13h8l-10 10-4-4z"/></svg></span><div><h3>Flutter</h3><p>Flutter 项目体检</p></div></div>
+    <div class="platform-actions">
+      <a href="https://github.com/JobsKits/MacOS_Extension/tree/main/%E3%80%90MacOS%E3%80%91Flutter%20%E9%A1%B9%E7%9B%AE%E4%BD%93%E6%A3%80" target="_blank" rel="noopener"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+      <a href="https://github.com/JobsKits/WindowsOS_Extension/tree/main/%E3%80%90WindowsOS%E3%80%91Flutter%20%E9%A1%B9%E7%9B%AE%E4%BD%93%E6%A3%80" target="_blank" rel="noopener"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+    </div>
+  </article>
+  <article class="item" data-group="2" data-zh="Flutter打包" data-alt="Package a Flutter app" data-search="Flutter build Flutter打包 Package a Flutter app MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#258bec"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#52c4ff" d="M14 1 26 7 14 13 2 7z"/><path fill="#1989e3" d="M2 7 14 13v14L2 21z"/><path fill="#1354b5" d="M14 13 26 7v14l-12 6z"/><path fill="#daf4ff" d="M7 4.5 10 3l12 6v5l-3 1.5v-5z"/><path stroke="#fff" stroke-width="2" d="M6 17l4 2"/></svg></span><div><h3>Flutter build</h3><p>Flutter打包</p></div></div>
+    <div class="platform-actions">
+      <a href="https://github.com/JobsKits/MacOS_Extension/tree/main/%E3%80%90MacOS%E3%80%91Flutter%E6%89%93%E5%8C%85" target="_blank" rel="noopener"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+      <a href="https://github.com/JobsKits/WindowsOS_Extension/tree/main/%E3%80%90WindowsOS%E3%80%91Flutter%E6%89%93%E5%8C%85" target="_blank" rel="noopener"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+    </div>
+  </article>
+  <article class="item" data-group="2" data-zh="Android 模拟器检测与修复" data-alt="Check and repair Android emulators" data-search="Android Android 模拟器检测与修复 Check and repair Android emulators MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#16b464"><svg viewBox="0 0 28 28" aria-hidden="true"><path stroke="#08784d" stroke-width="2.1" d="M8 10 5 5M20 10l3-5"/><path fill="#23b16e" d="M1 20a13 13 0 0 1 26 0z"/><circle cx="8" cy="15" r="1.6" fill="#fff"/><circle cx="20" cy="15" r="1.6" fill="#fff"/><rect x="1" y="21" width="26" height="3" rx="1.5" fill="#08784d"/></svg></span><div><h3>Android</h3><p>Android 模拟器检测与修复</p></div></div>
+    <div class="platform-actions">
+      <a href="https://github.com/JobsKits/MacOS_Extension/tree/main/%E3%80%90MacOS%E3%80%91Android%20%E6%A8%A1%E6%8B%9F%E5%99%A8%E6%A3%80%E6%B5%8B%E4%B8%8E%E4%BF%AE%E5%A4%8D" target="_blank" rel="noopener"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+      <a href="https://github.com/JobsKits/WindowsOS_Extension/tree/main/%E3%80%90WindowsOS%E3%80%91Android%20%E6%A8%A1%E6%8B%9F%E5%99%A8%E6%A3%80%E6%B5%8B%E4%B8%8E%E4%BF%AE%E5%A4%8D" target="_blank" rel="noopener"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+    </div>
+  </article>
+  <article class="item" data-group="2" data-zh="Harmony 模拟器检测与修复" data-alt="Check and repair Harmony emulators" data-search="HarmonyOS Harmony 模拟器检测与修复 Check and repair Harmony emulators MacOS WindowsOS">
+    <div class="feature"><span class="glyph" style="--badge:#4160f0"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="12" r="9.5" fill="#314bc5"/><circle cx="14" cy="12" r="5.8" fill="#edf2ff"/><path fill="#39abf7" d="M4.5 12a9.5 9.5 0 0 1 19 0h-3.7a5.8 5.8 0 0 0-11.6 0z"/><rect x="8" y="23" width="12" height="3" rx="1.5" fill="#2245a5"/></svg></span><div><h3>HarmonyOS</h3><p>Harmony 模拟器检测与修复</p></div></div>
+    <div class="platform-actions">
+      <a href="https://github.com/JobsKits/MacOS_Extension/tree/main/%E3%80%90MacOS%E3%80%91Harmony%20%E6%A8%A1%E6%8B%9F%E5%99%A8%E6%A3%80%E6%B5%8B%E4%B8%8E%E4%BF%AE%E5%A4%8D" target="_blank" rel="noopener"><svg class="apple" aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+      <a href="https://github.com/JobsKits/WindowsOS_Extension/tree/main/%E3%80%90WindowsOS%E3%80%91Harmony%20%E6%A8%A1%E6%8B%9F%E5%99%A8%E6%A3%80%E6%B5%8B%E4%B8%8E%E4%BF%AE%E5%A4%8D" target="_blank" rel="noopener"><svg class="windows" aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-11 0h11v11"/></svg></a>
+    </div>
+  </article>
+  </div>
+  <section id="languages" aria-labelledby="language-title">
+    <div class="bar">
+      <h3 id="language-title" data-term="title">编程语言开发辅助工具</h3>
+      <div class="platforms"><a href="#mac-package">MacOS ↓</a><a href="#win-package">WindowsOS ↓</a></div>
+    </div>
+    <p data-term="guide">在管理面板从 52 个动作中按需勾选安装。右键单个项目根目录，只显示与项目匹配的已安装动作。执行前会检查所需工具，也可单独体检。</p>
+    <table aria-labelledby="language-title">
+      <thead><tr><th scope="col" data-term="name">语言</th><th scope="col" data-term="markers">项目根目录标志</th><th scope="col" data-term="actions">可选动作</th></tr></thead>
+      <tbody>
+      <tr data-project="rust" data-group="3" data-search="rustc rustup cargo rustfmt cargo build --release">
+        <th scope="row">Rust</th>
+        <td>Cargo.toml</td>
+        <td>
+          <ul>
+            <li data-action="doctor"><span data-term="doctor">工具链体检</span></li>
+            <li data-action="fetch"><span data-term="fetch">拉取依赖</span></li>
+            <li data-action="check"><span data-term="check">检查代码</span> (cargo check)</li>
+            <li data-action="build"><span data-term="debug">调试构建</span></li>
+            <li data-action="release"><span data-term="release">发布构建</span></li>
+            <li data-action="run"><span data-term="run">运行项目</span></li>
+            <li data-action="test"><span data-term="test">运行测试</span></li>
+            <li data-action="fmt"><span data-term="fmt">检查格式</span></li>
+            <li data-action="clippy"><span data-term="clippy">代码检查</span> (Clippy)</li>
+            <li data-action="doc"><span data-term="doc">生成文档</span></li>
+            <li data-action="clean"><span data-term="clean">清理构建产物</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr data-project="java" data-group="3" data-search="maven mvn pom.xml gradle gradlew build.gradle build.gradle.kts src/main/java application jdk java">
+        <th scope="row">Java</th>
+        <td><span data-term="jvm">pom.xml 或使用 Java 的非 Android Gradle 项目</span></td>
+        <td>
+          <ul>
+            <li data-action="doctor"><span data-term="doctor">工具链体检</span></li>
+            <li data-action="deps"><span data-term="resolve">解析依赖</span></li>
+            <li data-action="build"><span data-term="build">构建项目</span></li>
+            <li data-action="run"><span data-term="run">运行项目</span></li>
+            <li data-action="test"><span data-term="test">运行测试</span></li>
+            <li data-action="clean"><span data-term="clean">清理构建产物</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr data-project="go" data-group="3" data-search="golang go mod gofmt">
+        <th scope="row">Go</th>
+        <td>go.mod</td>
+        <td>
+          <ul>
+            <li data-action="doctor"><span data-term="doctor">工具链体检</span></li>
+            <li data-action="deps"><span data-term="download">下载依赖</span></li>
+            <li data-action="build"><span data-term="build">构建项目</span></li>
+            <li data-action="run"><span data-term="run">运行项目</span></li>
+            <li data-action="test"><span data-term="test">运行测试</span></li>
+            <li data-action="vet"><span data-term="check">检查代码</span> (go vet)</li>
+            <li data-action="fmt"><span data-term="fmt">检查格式</span></li>
+            <li data-action="tidy"><span data-term="tidy">整理依赖</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr data-project="cpp" data-group="3" data-search="cpp cxx c++语言 cmake ctest">
+        <th scope="row">C++</th>
+        <td>CMakeLists.txt + CXX / .cpp / .cc / .cxx</td>
+        <td>
+          <ul>
+            <li data-action="doctor"><span data-term="doctor">工具链体检</span></li>
+            <li data-action="configure"><span data-term="configure">配置构建</span></li>
+            <li data-action="build"><span data-term="debug">调试构建</span></li>
+            <li data-action="release"><span data-term="release">发布构建</span></li>
+            <li data-action="run"><span data-term="run">运行项目</span></li>
+            <li data-action="test"><span data-term="test">运行测试</span></li>
+            <li data-action="clean"><span data-term="clean">清理构建产物</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr data-project="c" data-group="3" data-search="c语言 cmake ctest">
+        <th scope="row">C</th>
+        <td>CMakeLists.txt + C / .c</td>
+        <td>
+          <ul>
+            <li data-action="doctor"><span data-term="doctor">工具链体检</span></li>
+            <li data-action="configure"><span data-term="configure">配置构建</span></li>
+            <li data-action="build"><span data-term="debug">调试构建</span></li>
+            <li data-action="release"><span data-term="release">发布构建</span></li>
+            <li data-action="run"><span data-term="run">运行项目</span></li>
+            <li data-action="test"><span data-term="test">运行测试</span></li>
+            <li data-action="clean"><span data-term="clean">清理构建产物</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr data-project="ruby" data-group="3" data-search="bundle bundler rake">
+        <th scope="row">Ruby</th>
+        <td>Gemfile / Rakefile</td>
+        <td>
+          <ul>
+            <li data-action="doctor"><span data-term="doctor">工具链体检</span></li>
+            <li data-action="deps"><span data-term="install">安装依赖</span></li>
+            <li data-action="check"><span data-term="verify">检查依赖</span></li>
+            <li data-action="run"><span data-term="run">运行项目</span></li>
+            <li data-action="test"><span data-term="test">运行测试</span></li>
+            <li data-action="tasks"><span data-term="tasks">列出任务</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr data-project="python" data-group="3" data-search="pip venv .venv">
+        <th scope="row">Python</th>
+        <td>pyproject.toml / setup.py / requirements.txt / Pipfile</td>
+        <td>
+          <ul>
+            <li data-action="doctor"><span data-term="doctor">工具链体检</span></li>
+            <li data-action="venv"><span data-term="venv">创建虚拟环境</span></li>
+            <li data-action="deps"><span data-term="install">安装依赖</span></li>
+            <li data-action="check"><span data-term="verify">检查依赖</span></li>
+            <li data-action="run"><span data-term="run">运行项目</span></li>
+            <li data-action="test"><span data-term="test">运行测试</span></li>
+            <li data-action="build"><span data-term="package">构建分发包</span></li>
+          </ul>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+  <p data-word="4" id="empty" hidden>没有匹配的入口，请切换分类或清空搜索。</p>
+</section>
+<section id="guide"><div class="bar"><h2 data-copy data-zh="让菜单出现在正确的位置" data-en="Find the right context menu">让菜单出现在正确的位置</h2><a href="https://github.com/JobsKits/JobsGenesis/blob/main/OS@Extension/README.md" target="_blank" rel="noopener">README ↗</a></div>
+<div id="packages">
+  <p data-term="getPanel">打开对应系统的仓库，选择 Code → Download ZIP 并完整解压。在「管理面板」里双击下方程序，源码和工程也在这里。请保留整个平台目录，面板会从中读取脚本、清单和功能包。</p>
+  <div>
+    <h3 id="mac-package"><a href="https://github.com/JobsKits/MacOS_Extension" target="_blank" rel="noopener">MacOS · Finder ↗</a></h3>
+    <p><strong>JobsFinderManager.app</strong></p>
+    <p class="source-links">
+      <code>JobsFinderManager.xcodeproj</code>
+      <code>SelectFinderExtensionFeatures.swift</code>
+    </p>
+    <p data-term="macPanel">根目录的 .app 和 .command 也能打开面板。</p>
+  </div>
+  <div>
+    <h3 id="win-package"><a href="https://github.com/JobsKits/WindowsOS_Extension" target="_blank" rel="noopener">Windows · Explorer ↗</a></h3>
+    <p><strong>JobsExplorerManager.exe</strong></p>
+    <p class="source-links">
+      <code>JobsExplorerManager.csproj</code>
+      <code>Scripts/Installer.psm1</code>
+    </p>
+    <p data-term="winPanel">也可双击根目录的 .cmd。需要 .NET Framework 4.8 和 Windows PowerShell 5.1。可直接切换安装与卸载。拉宽窗口可并排查看两列功能。</p>
+    <p data-term="winActions">Flutter 可单独勾选 Dart 导入修复、Android 打包（APK / AAB）、Linux 依赖升级和 flutter clean。「清理 Android / OpenHarmony 构建产物」只清理当前项目的这两个平台，保留其他平台产物和共享缓存。</p>
+  </div>
+</div>
+<ol>
+<li><span class="index">01</span><h3 data-copy data-zh="安装所需功能" data-en="Install selected actions">安装所需功能</h3><p data-copy data-zh="在面板中勾选需要的操作，点「安装 / 更新」。按对应系统的提示启用菜单。" data-en="Select the actions you need, choose Install / Update and follow the prompts to enable the menu.">在面板中勾选需要的操作，点「安装 / 更新」。按对应系统的提示启用菜单。</p></li>
+<li><span class="index">02</span><h3 data-copy data-zh="选中文件夹" data-en="Select a folder">选中文件夹</h3><p data-copy data-zh="在需要操作的文件夹上点右键。Git 菜单根据所选目录自身的 .git 判断。" data-en="Right-click the target folder. Its own .git determines the available actions.">在需要操作的文件夹上点右键。Git 菜单根据所选目录自身的 .git 判断。</p></li>
+<li><span class="index">03</span><h3 data-copy data-zh="核对再执行" data-en="Check the target">核对再执行</h3><p data-copy data-zh="先试复制绝对路径，确认目录正确后再使用会写入文件或远端的命令。" data-en="Try copying the absolute path before actions that write files or change a remote.">先试复制绝对路径，确认目录正确后再使用会写入文件或远端的命令。</p></li>
+</ol>
+<div id="manager">
+  <section id="screenshots" aria-labelledby="screenshots-title">
+    <h3 id="screenshots-title" data-term="panelTitle">管理面板</h3>
+    <p data-term="panelPreview">Windows 截图来自新版管理面板。Windows PowerShell 5.1 预览已加载 38 个包，194 项功能均显示图标。图中的「返回选择」只返回勾选结果。</p>
+    <div class="gallery">
+      <div class="gallery-view">
+      <a target="_blank" rel="noopener" href="./Screenshots/macOS/manager.png">
+        <span class="panel-caption">
+          <strong><small>MacOS · Finder</small><span data-term="panelSelect">勾选功能</span></strong>
+          <span><span data-term="openFull">查看原图</span> <span aria-hidden="true">↗</span></span>
+        </span>
+        <img src="./Screenshots/macOS/manager.png" alt="" width="2784" height="2164" loading="lazy" decoding="async">
+      </a>
+      <a target="_blank" rel="noopener" href="./Screenshots/Windows/manager.png">
+        <span class="panel-caption">
+          <strong><small>Windows · Explorer</small><span data-term="panelSelect">勾选功能</span></strong>
+          <span><span data-term="openFull">查看原图</span> <span aria-hidden="true">↗</span></span>
+        </span>
+        <img src="./Screenshots/Windows/manager.png" alt="" width="1240" height="900" loading="lazy" decoding="async">
+      </a>
+      <a target="_blank" rel="noopener" href="./Screenshots/macOS/edit.png">
+        <span class="panel-caption">
+          <strong><small>MacOS · Finder</small><span data-term="panelSort">调整顺序</span></strong>
+          <span><span data-term="openFull">查看原图</span> <span aria-hidden="true">↗</span></span>
+        </span>
+        <img src="./Screenshots/macOS/edit.png" alt="" width="2784" height="2164" loading="lazy" decoding="async">
+      </a>
+      <a target="_blank" rel="noopener" href="./Screenshots/Windows/edit.png">
+        <span class="panel-caption">
+          <strong><small>Windows · Explorer</small><span data-term="panelSort">调整顺序</span></strong>
+          <span><span data-term="openFull">查看原图</span> <span aria-hidden="true">↗</span></span>
+        </span>
+        <img src="./Screenshots/Windows/edit.png" alt="" width="1240" height="900" loading="lazy" decoding="async">
+      </a>
+      </div>
+      <div class="gallery-rail">
+        <div class="gallery-bar">
+          <span class="counter"></span>
+          <button class="control prev" data-label="15"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="control playback"><span class="pause" data-label="17"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span><span class="play" data-label="18" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l11 7-11 7z"/></svg></span></button>
+          <button class="control next" data-label="16"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="gallery-list"></div>
+      </div>
+    </div>
+  </section>
+  <div id="reorder">
+    <h3 data-term="reorderTitle">调整组内顺序</h3>
+    <p data-term="reorder">点组名旁的「✍️ 编辑」，用 ↑ ↓ 逐行移动，或拖到组内任意位置，再点「✅ 完成」。浅绿上移，浅黄下移。只有首行不能上移、末行不能下移。Windows 面板中每个组都能排序，顺序保存在本机。Flutter 和前端菜单仅调整同一层级内的顺序。不同扩展的一级菜单位置由资源管理器决定。</p>
+  </div>
+  <div id="finder-order">
+    <h3 data-term="finderOrderTitle">MacOS 菜单顺序</h3>
+    <p data-term="finderOrder">默认顺序为新建 → 打开 → 修复 → 其余工具 → 清理或删除。18 组共 221 项，同组内可以跨默认类别移动。更新联合 App 后，再次右键即可看到保存的顺序。隐藏部分操作时，其余项保持相对位置。</p>
+  </div>
+  <div id="cleanup">
+    <h3 data-term="duringCleanupTitle">卸载与清理</h3>
+    <p data-term="duringCleanup">使用已安装副本时，卸载中可点「清除构建产物」，清理中也能提交卸载。MacOS 等待联合 App 解锁后继续。Windows 对原勾选项排队，前一项成功后再执行。两项都结束后才能安装或更新。</p>
+  </div>
+</div>
+</section>
+<section id="workflows" aria-labelledby="flow-heading">
+  <h2 id="flow-heading" data-flow="heading">脚本工作流</h2>
+  <div class="flow-filters">
+    <div class="flow-os" role="group" aria-label="OS">
+      <button type="button" data-os="MacOS" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#apple-mark"/></svg>MacOS <span></span></button>
+      <button type="button" data-os="WindowsOS" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#windows-mark"/></svg>WindowsOS <span></span></button>
+    </div>
+    <div class="flow-select group-select">
+      <select id="flow-group" aria-label="功能分组"></select>
+      <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+    </div>
+    <label class="finder">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 5.6 5.6"/></svg>
+      <input id="flow-search" type="search" aria-label="搜索脚本" placeholder="搜索功能、脚本或命令">
+    </label>
+  </div>
+  <p id="flow-empty" hidden data-flow="empty">没有匹配的脚本，请更换分组或搜索词。</p>
+  <div class="flow-browser">
+    <div class="flow-index">
+      <div class="flow-stats"><strong data-flow="scripts">功能脚本</strong><span id="flow-count" aria-live="polite"></span></div>
+      <div id="flow-list"></div>
+      <div class="flow-select picker-select">
+        <select id="flow-picker" aria-label="功能脚本"></select>
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+      </div>
+    </div>
+    <div class="flow-detail">
+      <div class="flow-toolbar">
+        <div><small id="flow-category"></small><h3 id="flow-name"></h3></div>
+        <div class="flow-controls">
+          <button data-zoom="out" aria-label="缩小"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button data-zoom="reset" aria-label="复位">100%</button>
+          <button data-zoom="in" aria-label="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button data-zoom="expand" aria-label="全屏" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="enlarge" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path class="shrink" d="M9 3v6H3m12-6v6h6M3 15h6v6m12-6h-6v6"/></svg></button>
+        </div>
+      </div>
+      <div class="flow-stage">
+        <div id="flow-graph" aria-labelledby="flow-name" role="region"></div>
+        <div id="flow-progress" role="status" hidden></div>
+        <button type="button" id="flow-retry" data-flow="retry" hidden>重试</button>
+      </div>
+      <div class="flow-meta">
+        <span data-flow="help">滚轮缩放 · 拖动平移 · 0 复位</span>
+        <details><summary>Mermaid</summary><pre><code id="flow-code"></code></pre></details>
+      </div>
+      <div class="flow-source"><span data-flow="source">实现文件</span><code></code></div>
+    </div>
+  </div>
+</section>
+<dialog id="flow-dialog" aria-labelledby="flow-name"></dialog>
+<dialog id="feature-guide" aria-labelledby="guide-title">
+  <form method="dialog"><button class="control" data-label="19" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  <strong></strong><h3 id="guide-title"></h3><p></p>
+  <a data-word="20" target="_blank" rel="noopener">本地使用说明</a>
+</dialog>
+</main>
+<footer id="end"><span>JobsKits / OS@Extension</span><a href="https://github.com/JobsKits/JobsGenesis" target="_blank" rel="noopener">GitHub ↗</a><a href="./Vendor/LICENSE">Three.js · MIT</a><a href="./Vendor/Mermaid-LICENSE.txt">Mermaid · MIT</a></footer>
+<div class="jump" hidden><a class="control" href="#top" data-label="7" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a><a class="control" href="#end" data-label="8" aria-label="到底部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
+<script id="lexicon" type="application/json">{
+  "zh": [
+    "常用操作，\n就在右键菜单",
+    "在 Finder 和 Windows 资源管理器里选中文件或目录，就能找到适合当前对象的快捷操作。",
+    "功能目录|查看安装说明|全部|搜索名称或用途|没有匹配的入口，请切换分类或清空搜索。|主题|语言|回到顶部|到底部|复位|点按橙色右键切换分类 · 拖动旋转|跟随系统|白天|黑夜|液态玻璃|上张|下张|暂停轮播|播放轮播|关闭|本地使用说明",
+    "文件操作|Git 仓库|移动开发|编程语言",
+    {
+      "guide": "在管理面板从 {count} 个动作中按需勾选安装。右键单个项目根目录，只显示与项目匹配的已安装动作。执行前会检查所需工具，也可单独体检。",
+      "getPanel": "打开对应系统的仓库，选择 Code → Download ZIP 并完整解压。在「管理面板」里双击下方程序，源码和工程也在这里。请保留整个平台目录，面板会从中读取脚本、清单和功能包。",
+      "macPanel": "根目录的 .app 和 .command 也能打开面板。",
+      "winPanel": "也可双击根目录的 .cmd。需要 .NET Framework 4.8 和 Windows PowerShell 5.1。可直接切换安装与卸载。拉宽窗口可并排查看两列功能。",
+      "winActions": "Flutter 可单独勾选 Dart 导入修复、Android 打包（APK / AAB）、Linux 依赖升级和 flutter clean。「清理 Android / OpenHarmony 构建产物」只清理当前项目的这两个平台，保留其他平台产物和共享缓存。",
+      "panelTitle": "管理面板",
+      "panelPreview": "Windows 截图来自新版管理面板。Windows PowerShell 5.1 预览已加载 38 个包，194 项功能均显示图标。图中的「返回选择」只返回勾选结果。",
+      "panelSelect": "勾选功能",
+      "panelSort": "调整顺序",
+      "openFull": "查看原图",
+      "reorderTitle": "调整组内顺序",
+      "reorder": "点组名旁的「✍️ 编辑」，用 ↑ ↓ 逐行移动，或拖到组内任意位置，再点「✅ 完成」。浅绿上移，浅黄下移。只有首行不能上移、末行不能下移。Windows 面板中每个组都能排序，顺序保存在本机。Flutter 和前端菜单仅调整同一层级内的顺序。不同扩展的一级菜单位置由资源管理器决定。",
+      "finderOrderTitle": "MacOS 菜单顺序",
+      "finderOrder": "默认顺序为新建 → 打开 → 修复 → 其余工具 → 清理或删除。18 组共 221 项，同组内可以跨默认类别移动。更新联合 App 后，再次右键即可看到保存的顺序。隐藏部分操作时，其余项保持相对位置。",
+      "duringCleanupTitle": "卸载与清理",
+      "duringCleanup": "使用已安装副本时，卸载中可点「清除构建产物」，清理中也能提交卸载。MacOS 等待联合 App 解锁后继续。Windows 对原勾选项排队，前一项成功后再执行。两项都结束后才能安装或更新。",
+      "name": "语言",
+      "markers": "项目根目录标志",
+      "actions": "可选动作",
+      "jvm": "pom.xml 或使用 Java 的非 Android Gradle 项目",
+      "title": "编程语言开发辅助工具",
+      "doctor": "工具链体检",
+      "fetch": "拉取依赖",
+      "check": "检查代码",
+      "debug": "调试构建",
+      "release": "发布构建",
+      "run": "运行项目",
+      "test": "运行测试",
+      "fmt": "检查格式",
+      "clippy": "代码检查",
+      "doc": "生成文档",
+      "clean": "清理构建产物",
+      "resolve": "解析依赖",
+      "build": "构建项目",
+      "download": "下载依赖",
+      "tidy": "整理依赖",
+      "configure": "配置构建",
+      "install": "安装依赖",
+      "verify": "检查依赖",
+      "tasks": "列出任务",
+      "venv": "创建虚拟环境",
+      "package": "构建分发包"
+    }
+  ],
+  "tw": [
+    "常用操作就在右鍵選單",
+    "檔案操作  ·  Git 倉庫  ·  行動開發  ·  程式語言",
+    "功能目錄|使用指南|全部|搜尋名稱或用途|找不到相符的項目，請切換分類或清空搜尋。|主題|語言|回到頂部|到底部|重設|點擊橘色右鍵切換分類 · 拖動旋轉|跟隨系統|日間|夜間|液態玻璃|上一張|下一張|暫停輪播|播放輪播|關閉|本機說明",
+    "檔案操作|Git 倉庫|行動開發|程式語言",
+    {
+      "guide": "在管理面板中勾選要安裝的動作，共有 {count} 項可選。以滑鼠右鍵按一下單一專案根目錄，只會顯示符合的語言及已安裝的動作。執行前會檢查所需工具，也能單獨執行工具鏈健檢。",
+      "getPanel": "開啟對應系統的儲存庫，選擇 Code → Download ZIP 並完整解壓縮。在「管理面板」裡按兩下下方程式，原始碼與專案也在其中。請保留完整的平台目錄，面板會讀取其中的指令碼、清單和功能套件。",
+      "macPanel": "也可從根目錄的 .app 或 .command 開啟面板。",
+      "winPanel": "也可按兩下根目錄的 .cmd。需要 .NET Framework 4.8 和 Windows PowerShell 5.1。可直接切換安裝與解除安裝。拉寬視窗可並排查看兩欄功能。",
+      "winActions": "Flutter 可分別勾選修復 Dart 匯入、Android 打包（APK / AAB）、升級 Linux 相依套件及 flutter clean。「清理 Android / OpenHarmony 建置產物」只清理目前專案的這兩個平台，保留其他平台的產物和共用快取。",
+      "panelTitle": "管理面板",
+      "panelPreview": "Windows 截圖來自新版管理面板。Windows PowerShell 5.1 預覽已載入 38 個套件，194 項功能均顯示圖示。圖中的「返回选择」只回傳勾選結果。",
+      "panelSelect": "勾選功能",
+      "panelSort": "調整順序",
+      "openFull": "檢視原圖",
+      "reorderTitle": "調整群組內順序",
+      "reorder": "點選群組名稱旁的「✍️ 編輯」，用 ↑ ↓ 逐列移動，或拖曳到同組內任意位置，再點「✅ 完成」。淺綠上移，淺黃下移。只有首列無法上移、末列無法下移。Windows 面板的每個群組都能排序，順序會儲存在本機。Flutter 和前端選單只調整同一層級內的順序。不同擴充功能的頂層選單位置由檔案總管決定。",
+      "finderOrderTitle": "MacOS 選單順序",
+      "finderOrder": "預設順序為新增 → 開啟 → 修復 → 其他工具 → 清理或刪除。18 組共 221 項，同組內可以跨預設類別移動。更新整合 App 後，再按右鍵即可看到儲存的順序。隱藏部分動作時，其餘項目的相對位置不變。",
+      "duringCleanupTitle": "解除安裝與清理",
+      "duringCleanup": "使用已安裝的副本時，解除安裝期間可按「清除建置產物」，清理時也能提交解除安裝。MacOS 等候聯合 App 解鎖後繼續。Windows 依原先勾選的項目排程，前一項成功後再執行。兩項都結束後才能安裝或更新。",
+      "name": "語言",
+      "markers": "專案根目錄標記",
+      "actions": "可選動作",
+      "jvm": "pom.xml 或使用 Java 的非 Android Gradle 專案",
+      "title": "程式語言開發輔助工具",
+      "doctor": "工具鏈健檢",
+      "fetch": "取得相依套件",
+      "check": "檢查程式碼",
+      "debug": "偵錯建置",
+      "release": "發行建置",
+      "run": "執行專案",
+      "test": "執行測試",
+      "fmt": "檢查格式",
+      "clippy": "程式碼檢測",
+      "doc": "產生文件",
+      "clean": "清理建置產物",
+      "resolve": "解析相依套件",
+      "build": "建置專案",
+      "download": "下載相依套件",
+      "tidy": "整理相依套件",
+      "configure": "設定建置",
+      "install": "安裝相依套件",
+      "verify": "檢查相依套件",
+      "tasks": "列出工作",
+      "venv": "建立虛擬環境",
+      "package": "建置發行套件"
+    }
+  ],
+  "bo": [
+    "གཡས་མཐེབ་དཀར་ཆག",
+    "ཡིག་ཆ།  ·  Git  ·  ཁ་པར།  ·  བྱ་རིམ་སྐད་ཡིག",
+    "བྱེད་ནུས་དཀར་ཆག|ལམ་སྟོན|ཚང་མ།|འཚོལ་བ།|མ་རྙེད། རིགས་གཞན་ཞིག་འདེམས།|བརྗོད་གཞི།|སྐད་ཡིག|གོང་།|འོག|བསྐྱར་སྒྲིག|མདོག་ལི་ཝང་གི་མཐེབ་གནོན། འདྲུད་ནས་སྐོར།|མ་ལག|དཀར་པོ།|ནག་པོ།|ཤེལ།|སྔ་མ།|རྗེས་མ།|མཚམས་འཇོག|འགྲེམ་སྟོན།|སྒོ་རྒྱག|ལམ་སྟོན།",
+    "ཡིག་ཆ།|Git|ཁ་པར།|བྱ་རིམ་སྐད་ཡིག",
+    {
+      "guide": "དོ་དམ་སྒེའུ་ཁུང་ནས་བྱ་བ་ {count} ལས་དགོས་པ་འདེམས་ནས་སྒྲིག་འཇུག་བྱོས། ལས་གཞིའི་རྩ་བའི་ཡིག་ཁུག་གཅིག་ལ་གཡས་མཐེབ་མནན་ན་སྐད་ཡིག་དང་མཐུན་པའི་བྱ་བ་སྒྲིག་འཇུག་བྱས་པ་ཁོ་ན་འཆར། བྱ་བ་མ་སྒྲུབ་གོང་ལག་ཆ་ལ་བརྟག་གི་ཡོད། ལག་ཆའི་རྒྱུད་ལ་ལོགས་སུའང་བརྟག་ཆོག",
+      "getPanel": "རང་གི་མ་ལག་གི་མཛོད་ཁ་ཕྱེ་ནས་ Code → Download ZIP བདམས་ཏེ་ཡོངས་སུ་བཀྲོལ། 管理面板 ནང་གི་གཤམ་གསལ་ཉེར་སྤྱོད་ལ་ཐེངས་གཉིས་མནོན། མ་ཡིག་དང་ལས་གཞིའང་དེར་ཡོད། ཡིག་ཆ་དང་ཐོ་གཞུང་དང་བྱེད་ནུས་ཐུམ་བུ་དགོས་པས་ཡིག་ཁུག་ཆ་ཚང་ཉར་རོགས།",
+      "macPanel": "རྩ་བའི་ཡིག་ཁུག་གི་ .app དང་ .command ནས་ཀྱང་ཁ་ཕྱེ་ཐུབ།",
+      "winPanel": "རྩ་བའི་ཡིག་ཁུག་གི་ .cmd ནས་ཀྱང་ཁ་ཕྱེ་ཐུབ། .NET Framework 4.8 དང་ Windows PowerShell 5.1 དགོས། སྒྲིག་འཇུག་དང་འདོར་བའི་བར་ཐད་ཀར་བརྗེ་ཆོག སྒེའུ་ཁུང་རྒྱ་བསྐྱེད་ན་བྱེད་ནུས་ཀ་ཐིག་གཉིས་སུ་མཐོང་ཐུབ།",
+      "winActions": "Flutter ནང་ Dart ནང་འདྲེན་བཅོས་པ་དང་ Android ཐུམ་སྒྲིལ་ (APK / AAB)། Linux རྟེན་ཆ་རིམ་སྤར། flutter clean བཅས་སོ་སོར་འདེམས་ཐུབ། Android / OpenHarmony གཙང་སེལ་གྱིས་ལས་གཞི་འདིའི་ལས་སྟེགས་གཉིས་ཀྱི་བཟོ་འགྲུབ་ཡིག་ཆ་ཁོ་ན་སུབ། ལས་སྟེགས་གཞན་གྱི་ཡིག་ཆ་དང་མཉམ་སྤྱོད་གནས་སྐབས་མཛོད་ཉར་གྱི་ཡོད།",
+      "panelTitle": "དོ་དམ་པང་ལེབ།",
+      "panelPreview": "Windows དོ་དམ་པང་ལེབ་གསར་པའི་པར་ཡིན། Windows PowerShell 5.1 སྔོན་ལྟར་ཐུམ་སྒྲིལ་ 38 བླུགས་ཤིང་བྱེད་ནུས་ 194 ཚང་མར་རྟགས་རིས་མངོན། 「返回选择」གིས་བདམས་པའི་འབྲས་བུ་ཁོ་ན་ཕྱིར་སྤྲོད།",
+      "panelSelect": "བྱེད་ནུས་འདེམས་པ།",
+      "panelSort": "གོ་རིམ་བསྒྱུར་བ།",
+      "openFull": "མ་དཔེའི་པར་ལ་ལྟ་བ།",
+      "reorderTitle": "ཚོགས་པའི་ནང་གི་གོ་རིམ་བསྒྱུར་བ།",
+      "reorder": "«✍️ རྩོམ་སྒྲིག» མནོན། ↑ ↓ ཡིས་ཐིག་ཕྲེང་རེ་སྤོ་བའམ་ཚོགས་པ་གཅིག་གི་ནང་འདྲུད་ནས་«✅ གྲུབ།»མནོན། ལྗང་སྐྱ་ཡར་དང་སེར་སྐྱ་མར་སྤོ། ཐོག་མ་ཡར་དང་མཐའ་མ་མར་སྤོ་མི་ཐུབ། Windows ཐོག་ཚོགས་པ་རེ་རེའི་གོ་རིམ་སྒྲིག་ནས་རང་གི་གློག་ཀླད་དུ་ཉར་ཐུབ། Flutter དང་མདུན་ངོས་ཀྱི་འདེམས་ཐོར་རིམ་པ་གཅིག་གི་ནང་ཁོ་ནར་གོ་རིམ་བརྗེ་ཐུབ། རྒྱ་སྐྱེད་སོ་སོའི་འདེམས་ཐོ་གཙོ་བོའི་གནས་ས་ File Explorer གྱིས་གཏན་འཁེལ་བྱེད།",
+      "finderOrderTitle": "MacOS འདེམས་ཐོའི་གོ་རིམ།",
+      "finderOrder": "སོར་བཞག་གོ་རིམ་ནི་གསར་བཟོ། → ཁ་འབྱེད། → ཉམས་གསོ། → ལག་ཆ་གཞན། → གཙང་སེལ་ལམ་སུབ་པ། ཚོགས་པ་ 18 ནང་བྱ་བ་ 221 ཡོད། ཚོགས་པ་གཅིག་ནང་རིགས་བརྒལ་ནས་སྤོ་ཐུབ། ཉེར་སྤྱོད་གཅིག་གྱུར་གསར་བརྗེས་རྗེས་གཡས་མནོན་བྱས་ན་ཉར་བའི་གོ་རིམ་འཆར། ཁ་ཤས་སྦས་ཀྱང་གཞན་དག་གི་གོ་རིམ་མི་འགྱུར།",
+      "duringCleanupTitle": "སྒྲིག་འཇུག་སུབ་པ་དང་གཙང་སེལ།",
+      "duringCleanup": "སྒྲིག་འཇུག་བྱས་པའི་ངོ་བཤུས་སྤྱོད་སྐབས། སྒྲིག་འཇུག་སུབ་བཞིན་པའི་སྐབས་སུ་བཟོ་སྐྲུན་གྲུབ་འབྲས་གཙང་སེལ་བྱ་ཆོག གཙང་སེལ་སྔོན་ལ་བྱས་ཀྱང་སྒྲིག་འཇུག་སུབ་ཆོག MacOS ཀྱིས་མཉམ་འབྲེལ་ App ཡི་ཟྭ་ཕྱེ་རྒྱུར་སྒུག ལས་ཀ་དང་པོ་ལེགས་གྲུབ་བྱུང་རྗེས་ Windows ཀྱིས་སྔར་བདམས་པའི་རྣམ་གྲངས་ལ་ལས་ཀ་རྗེས་མ་སྒྲུབ། ལས་ཀ་གཉིས་ཀ་ཚར་རྗེས་གཞི་ནས་སྒྲིག་འཇུག་དང་གསར་སྒྱུར་བྱ་ཆོག",
+      "name": "སྐད་ཡིག",
+      "markers": "རྩ་བའི་ཡིག་ཁུག་གི་རྟགས།",
+      "actions": "འདེམས་ཆོག་པའི་བྱ་བ།",
+      "jvm": "pom.xml ཡང་ན་ Java སྤྱོད་པའི་ Gradle ལས་གཞི། Android ཕུད།",
+      "title": "བྱ་རིམ་སྐད་ཡིག་གསར་སྤེལ་ལག་ཆ།",
+      "doctor": "ལག་ཆའི་རྒྱུད་ལ་བརྟག་པ།",
+      "fetch": "རྟེན་ཆ་ལེན་པ།",
+      "check": "ཨང་རྟགས་ལ་བརྟག་པ།",
+      "debug": "ནོར་སེལ་ཆེད་བཟོ་བ།",
+      "release": "འགྲེམས་སྤེལ་ཆེད་བཟོ་བ།",
+      "run": "ལས་གཞི་འཁོར་སྐྱོད།",
+      "test": "ཚོད་ལྟ་བྱེད་པ།",
+      "fmt": "རྣམ་གཞག་ལ་བརྟག་པ།",
+      "clippy": "ཨང་རྟགས་སྐྱོན་བཤེར།",
+      "doc": "ཡིག་ཆ་བཟོ་བ།",
+      "clean": "བཟོ་སྐྲུན་འབྲས་བུ་གཙང་སེལ།",
+      "resolve": "རྟེན་ཆ་ཐག་གཅོད།",
+      "build": "ལས་གཞི་བཟོ་བ།",
+      "download": "རྟེན་ཆ་ཕབ་ལེན།",
+      "tidy": "རྟེན་ཆ་སྒྲིག་པ།",
+      "configure": "བཟོ་སྐྲུན་སྒྲིག་འགོད།",
+      "install": "རྟེན་ཆ་སྒྲིག་འཇུག",
+      "verify": "རྟེན་ཆ་ལ་བརྟག་པ།",
+      "tasks": "ལས་ཀའི་ཐོ་གཞུང་སྟོན་པ།",
+      "venv": "རྟོག་བཟོས་ཁོར་ཡུག་བཟོ་བ།",
+      "package": "འགྲེམས་སྤེལ་ཐུམ་བུ་བཟོ་བ།"
+    }
+  ],
+  "en": [
+    "A better context menu",
+    "Find file, Git and developer actions for Finder and Windows Explorer.",
+    "Directory|Guide|All|Search the directory|No match. Try another group or clear the search.|Theme|Language|Top|Bottom|Reset|Click the orange button to filter · Drag to rotate|System|Light|Dark|Glass|Previous|Next|Pause slideshow|Play slideshow|Close|Local guide",
+    "Files|Git|Mobile|Programming",
+    {
+      "guide": "Choose which of the {count} actions to install in the manager. Right-click a single project root to see installed actions for matching languages. Each action checks its tools first. You can also check the toolchain separately.",
+      "getPanel": "Open the repository for your system, choose Code → Download ZIP and extract the entire archive. In 管理面板, double-click the app listed below. Its source and project are alongside it. Keep the whole platform folder for the scripts, catalog and feature packages.",
+      "macPanel": "You can also open the .app or .command in the root folder.",
+      "winPanel": "The .cmd in the root folder also works. Requires .NET Framework 4.8 and Windows PowerShell 5.1. Switch between Install and Uninstall at the top. Widen the window to see two columns of actions.",
+      "winActions": "Select Dart import repair, Android packaging (APK / AAB), Linux dependency upgrades and flutter clean separately under Flutter. Android / OpenHarmony cleanup removes only those platforms’ build outputs in the current project. It keeps other platforms’ outputs and shared caches.",
+      "panelTitle": "Menu manager",
+      "panelPreview": "The screenshots show the updated Windows panel running in Windows PowerShell 5.1 preview mode. It loaded 38 packages and displayed icons for all 194 actions. “返回选择” returns the selection without installing anything.",
+      "panelSelect": "Select actions",
+      "panelSort": "Reorder actions",
+      "openFull": "View full size",
+      "reorderTitle": "Reorder actions in a group",
+      "reorder": "Click ✍️ Edit. Use ↑ ↓ to move one row at a time or drag anywhere within the group, then click ✅ Done. Light green moves up and light yellow moves down. Only the first row blocks up and the last blocks down. On Windows you can reorder any group. The panel saves your order locally. Flutter and frontend menus keep actions at their existing level. File Explorer positions top-level items from different extensions.",
+      "finderOrderTitle": "Menu order on MacOS",
+      "finderOrder": "The default is New → Open → Repair → Other tools → Clean or delete. The 221 actions span 18 groups. Move actions across default categories within a group. After updating the unified app, right-click again to see your saved order. Hiding actions keeps the rest in order.",
+      "duringCleanupTitle": "Uninstall and clean up",
+      "duringCleanup": "When using installed copies, click Clean Build Products during uninstall or request an uninstall during cleanup. MacOS waits for the shared app lock. Windows queues the original selection and proceeds if the first task succeeds. Install or update after both finish.",
+      "name": "Language",
+      "markers": "Project root markers",
+      "actions": "Available actions",
+      "jvm": "pom.xml or a non-Android Gradle project using Java",
+      "title": "Programming language tools",
+      "doctor": "Check toolchain",
+      "fetch": "Fetch dependencies",
+      "check": "Check code",
+      "debug": "Build for debugging",
+      "release": "Build for release",
+      "run": "Run project",
+      "test": "Run tests",
+      "fmt": "Check formatting",
+      "clippy": "Lint code",
+      "doc": "Generate documentation",
+      "clean": "Clean build artifacts",
+      "resolve": "Resolve dependencies",
+      "build": "Build project",
+      "download": "Download dependencies",
+      "tidy": "Tidy dependencies",
+      "configure": "Configure build",
+      "install": "Install dependencies",
+      "verify": "Check dependencies",
+      "tasks": "List tasks",
+      "venv": "Create virtual environment",
+      "package": "Build distribution packages"
+    }
+  ],
+  "ja": [
+    "右クリックで作業を開始",
+    "ファイル  ·  Git  ·  モバイル  ·  プログラミング",
+    "機能一覧|使い方|すべて|名前や機能を検索|検索条件を変更してください。|テーマ|言語|先頭|末尾|リセット|オレンジのボタンで絞り込み · ドラッグで回転|システム|ライト|ダーク|ガラス|前へ|次へ|一時停止|再生|閉じる|ローカルガイド",
+    "ファイル|Git|モバイル|プログラミング",
+    {
+      "guide": "管理画面で全 {count} 項目から必要な操作を選んでインストールします。プロジェクトのルートフォルダを 1 つ右クリックすると、該当する言語のインストール済み操作だけが表示されます。実行前に必要なツールを確認します。診断だけを行うこともできます。",
+      "getPanel": "お使いの OS のリポジトリで Code → Download ZIP を選び、すべて展開します。「管理面板」内で下記のアプリをダブルクリックします。ソースとプロジェクトも同じ場所にあります。スクリプト、一覧、機能パッケージが必要なため、フォルダ全体を残してください。",
+      "macPanel": "ルートの .app または .command からも開けます。",
+      "winPanel": "ルートの .cmd も利用できます。.NET Framework 4.8 と Windows PowerShell 5.1 が必要です。上部でインストールとアンインストールを切り替えられます。ウィンドウを広げると機能が 2 列で表示されます。",
+      "winActions": "Flutter では Dart のインポート修正、Android のパッケージ作成（APK / AAB）、Linux の依存関係更新、flutter clean を個別に選べます。Android / OpenHarmony のクリーンアップは現在のプロジェクトの両プラットフォームのビルド成果物だけを削除し、他の成果物と共有キャッシュを残します。",
+      "panelTitle": "管理パネル",
+      "panelPreview": "Windows の画像は更新後の管理パネルを撮影したものです。Windows PowerShell 5.1 のプレビューで 38 パッケージを読み込み、全 194 機能にアイコンが表示されました。「返回选择」は選択結果だけを返します。",
+      "panelSelect": "機能を選択",
+      "panelSort": "順序を変更",
+      "openFull": "原寸で表示",
+      "reorderTitle": "グループ内の並べ替え",
+      "reorder": "「✍️ 編集」を選び、↑ ↓ で 1 行ずつ移動するかグループ内の任意の位置にドラッグし、「✅ 完了」を選びます。薄緑は上、薄黄は下です。先頭行の上移動と最終行の下移動だけが無効です。Windows ではすべてのグループ内で並べ替えができ、順序はこの PC に保存されます。Flutter とフロントエンドのメニューは同じ階層内でのみ並べ替えられます。拡張機能間の最上位項目の位置はエクスプローラーが決めます。",
+      "finderOrderTitle": "MacOS のメニュー順",
+      "finderOrder": "初期順は「新規 → 開く → 修復 → その他のツール → クリーンアップ・削除」です。全 18 グループ、221 項目。同じグループ内なら分類をまたいで移動できます。統合アプリの更新後に右クリックすると保存した順序が反映され、一部の項目が非表示でも残りの順序は保たれます。",
+      "duringCleanupTitle": "アンインストールとクリーンアップ",
+      "duringCleanup": "インストール済みのコピーを使う場合、アンインストール中にビルド成果物を削除できます。逆の順序でも操作できます。MacOS は共有アプリのロック解除を待ちます。Windows では最初の操作が成功すると、元の選択項目に次の操作を実行します。インストールと更新は両方の完了後に行えます。",
+      "name": "言語",
+      "markers": "ルートの判定条件",
+      "actions": "選べる操作",
+      "jvm": "pom.xml または Java を使う Gradle プロジェクト（Android を除く）",
+      "title": "プログラミング言語の開発ツール",
+      "doctor": "ツールチェーンを診断",
+      "fetch": "依存関係を取得",
+      "check": "コードをチェック",
+      "debug": "デバッグビルド",
+      "release": "リリースビルド",
+      "run": "プロジェクトを実行",
+      "test": "テストを実行",
+      "fmt": "書式をチェック",
+      "clippy": "静的解析を実行",
+      "doc": "ドキュメントを生成",
+      "clean": "ビルド成果物を削除",
+      "resolve": "依存関係を解決",
+      "build": "プロジェクトをビルド",
+      "download": "依存関係をダウンロード",
+      "tidy": "依存関係を整理",
+      "configure": "ビルドを構成",
+      "install": "依存関係をインストール",
+      "verify": "依存関係をチェック",
+      "tasks": "タスクを一覧表示",
+      "venv": "仮想環境を作成",
+      "package": "配布パッケージをビルド"
+    }
+  ],
+  "fr": [
+    "Menu contextuel",
+    "Fichiers  ·  Git  ·  Mobile  ·  Programmation",
+    "Catalogue|Guide|Tout|Rechercher|Aucun résultat. Changez de catégorie.|Thème|Langue|Haut|Bas|Réinitialiser|Bouton orange pour filtrer · Glisser pour tourner|Système|Clair|Sombre|Verre|Précédente|Suivante|Pause|Lecture|Fermer|Guide local",
+    "Fichiers|Git|Mobile|Programmation",
+    {
+      "guide": "Dans le gestionnaire, choisissez parmi {count} actions à installer. Un clic droit sur un seul dossier racine affiche les actions installées pour les langages détectés. Chaque action vérifie ses outils au préalable. Vous pouvez aussi lancer le diagnostic seul.",
+      "getPanel": "Dans le dépôt de votre système, choisissez Code → Download ZIP et extrayez toute l’archive. Dans 管理面板, double-cliquez sur l’application ci-dessous. Le code source et le projet y figurent aussi. Conservez le dossier complet avec les scripts, le catalogue et les modules.",
+      "macPanel": "Les fichiers .app et .command à la racine ouvrent aussi le panneau.",
+      "winPanel": "Le fichier .cmd à la racine fonctionne aussi. Prérequis : .NET Framework 4.8 et Windows PowerShell 5.1. En haut, passez de l’installation à la désinstallation. Élargissez la fenêtre pour afficher les actions sur deux colonnes.",
+      "winActions": "Dans Flutter, sélectionnez séparément la correction des imports Dart, la création de paquets Android (APK / AAB), la mise à jour des dépendances Linux et flutter clean. Le nettoyage Android / OpenHarmony conserve les caches partagés et supprime uniquement les fichiers de compilation de ces deux plateformes dans le projet courant.",
+      "panelTitle": "Panneau de gestion",
+      "panelPreview": "Ces captures montrent le nouveau panneau Windows. L’aperçu sous Windows PowerShell 5.1 a chargé 38 paquets et affiché les icônes des 194 actions. « Retourner la sélection » (« 返回选择 ») renvoie les choix sans rien installer.",
+      "panelSelect": "Choisir les actions",
+      "panelSort": "Réorganiser les actions",
+      "openFull": "Voir en taille réelle",
+      "reorderTitle": "Réorganiser un groupe",
+      "reorder": "Cliquez sur ✍️ Modifier, utilisez ↑ ↓ pour avancer ligne par ligne ou faites glisser une action dans le groupe, puis cliquez sur ✅ Terminer. Le vert clair fait monter, le jaune clair fait descendre. Seules la montée en tête et la descente en fin sont bloquées. Sous Windows, vous pouvez réorganiser chaque groupe. Le panneau enregistre cet ordre sur le PC. Les actions Flutter et front-end restent à leur niveau. L’Explorateur de fichiers place les entrées principales des différentes extensions.",
+      "finderOrderTitle": "Ordre des menus sur MacOS",
+      "finderOrder": "Ordre par défaut : Nouveau → Ouvrir → Réparer → Autres outils → Nettoyer ou supprimer. Les 221 actions se répartissent en 18 groupes. Vous pouvez franchir les catégories dans un même groupe. Après mise à jour de l’application unifiée, le clic droit respecte cet ordre même si des actions sont masquées.",
+      "duringCleanupTitle": "Désinstallation et nettoyage",
+      "duringCleanup": "Avec la copie installée, demandez le nettoyage pendant la désinstallation ou inversement. MacOS attend le déverrouillage de l’app partagée. Windows conserve la sélection initiale et poursuit si la première tâche réussit. L’installation et la mise à jour sont disponibles après les deux opérations.",
+      "name": "Langage",
+      "markers": "À la racine du projet",
+      "actions": "Actions disponibles",
+      "jvm": "pom.xml ou projet Gradle utilisant Java, hors Android",
+      "title": "Outils de programmation",
+      "doctor": "Vérifier la chaîne d’outils",
+      "fetch": "Récupérer les dépendances",
+      "check": "Vérifier le code",
+      "debug": "Compiler pour le débogage",
+      "release": "Compiler pour la publication",
+      "run": "Exécuter le projet",
+      "test": "Exécuter les tests",
+      "fmt": "Vérifier le formatage",
+      "clippy": "Analyser le code",
+      "doc": "Générer la documentation",
+      "clean": "Nettoyer les fichiers de compilation",
+      "resolve": "Résoudre les dépendances",
+      "build": "Compiler le projet",
+      "download": "Télécharger les dépendances",
+      "tidy": "Organiser les dépendances",
+      "configure": "Configurer la compilation",
+      "install": "Installer les dépendances",
+      "verify": "Vérifier les dépendances",
+      "tasks": "Lister les tâches",
+      "venv": "Créer un environnement virtuel",
+      "package": "Créer les paquets de distribution"
+    }
+  ],
+  "es": [
+    "Menú contextual",
+    "Archivos  ·  Git  ·  Móvil  ·  Programación",
+    "Catálogo|Guía|Todo|Buscar|Sin resultados. Cambia de categoría.|Tema|Idioma|Inicio|Final|Restablecer|Botón naranja para filtrar · Arrastra para girar|Sistema|Claro|Oscuro|Cristal|Anterior|Siguiente|Pausar|Reproducir|Cerrar|Guía local",
+    "Archivos|Git|Móvil|Programación",
+    {
+      "guide": "Elige en el administrador cuáles de las {count} acciones instalar. Al hacer clic derecho en una sola carpeta raíz, verás las acciones instaladas para los lenguajes detectados. Cada acción comprueba sus herramientas antes de empezar. También puedes ejecutar el diagnóstico por separado.",
+      "getPanel": "Abre el repositorio de tu sistema, elige Code → Download ZIP y extrae todo el archivo. En 管理面板, haz doble clic en la aplicación indicada. El código y el proyecto están en esa carpeta. Conserva toda la carpeta de la plataforma con los scripts, el catálogo y los paquetes.",
+      "macPanel": "También puedes abrir el .app o el .command de la carpeta raíz.",
+      "winPanel": "También puedes usar el .cmd de la raíz. Se necesitan .NET Framework 4.8 y Windows PowerShell 5.1. Alterna entre instalar y desinstalar en la parte superior. Amplía la ventana para ver las acciones en dos columnas.",
+      "winActions": "En Flutter puedes elegir por separado la corrección de importaciones de Dart, los paquetes de Android (APK / AAB), la actualización de dependencias de Linux y flutter clean. La limpieza de Android / OpenHarmony solo elimina las compilaciones de esas plataformas en el proyecto actual y conserva las cachés compartidas.",
+      "panelTitle": "Panel de gestión",
+      "panelPreview": "Las capturas muestran el panel actualizado de Windows. La vista previa en Windows PowerShell 5.1 cargó 38 paquetes y mostró los iconos de las 194 acciones. «返回选择» devuelve la selección sin instalar nada.",
+      "panelSelect": "Elegir acciones",
+      "panelSort": "Reordenar acciones",
+      "openFull": "Ver a tamaño real",
+      "reorderTitle": "Ordenar un grupo",
+      "reorder": "Pulsa ✍️ Editar. Usa ↑ ↓ para mover una fila o arrastra la acción dentro del grupo y pulsa ✅ Listo. El verde claro sube y el amarillo claro baja. Solo se bloquean la subida de la primera fila y la bajada de la última. En Windows puedes ordenar cada grupo. El panel guarda el orden en este equipo. Las acciones de Flutter y de frontend se mueven dentro del mismo nivel. El Explorador de archivos coloca las entradas principales de las distintas extensiones.",
+      "finderOrderTitle": "Orden del menú en MacOS",
+      "finderOrder": "El orden inicial es Nuevo → Abrir → Reparar → Otras herramientas → Limpiar o eliminar. Hay 221 acciones en 18 grupos. Puedes cruzar categorías dentro de un grupo. Tras actualizar la aplicación unificada, el clic derecho respeta el orden guardado incluso si se ocultan acciones.",
+      "duringCleanupTitle": "Desinstalación y limpieza",
+      "duringCleanup": "Si usas la copia instalada, puedes solicitar la limpieza durante la desinstalación o al revés. MacOS espera a que se desbloquee la app compartida. Windows conserva la selección inicial y continúa si la primera tarea tiene éxito. Podrás instalar o actualizar cuando terminen ambas.",
+      "name": "Lenguaje",
+      "markers": "En la raíz del proyecto",
+      "actions": "Acciones disponibles",
+      "jvm": "pom.xml o proyecto Gradle con Java, salvo Android",
+      "title": "Herramientas de programación",
+      "doctor": "Comprobar la cadena de herramientas",
+      "fetch": "Obtener dependencias",
+      "check": "Comprobar código",
+      "debug": "Compilar para depuración",
+      "release": "Compilar para distribución",
+      "run": "Ejecutar proyecto",
+      "test": "Ejecutar pruebas",
+      "fmt": "Comprobar formato",
+      "clippy": "Analizar código",
+      "doc": "Generar documentación",
+      "clean": "Limpiar archivos de compilación",
+      "resolve": "Resolver dependencias",
+      "build": "Compilar proyecto",
+      "download": "Descargar dependencias",
+      "tidy": "Organizar dependencias",
+      "configure": "Configurar compilación",
+      "install": "Instalar dependencias",
+      "verify": "Comprobar dependencias",
+      "tasks": "Listar tareas",
+      "venv": "Crear entorno virtual",
+      "package": "Crear paquetes de distribución"
+    }
+  ],
+  "de": [
+    "Im Kontextmenü",
+    "Dateien  ·  Git  ·  Mobil  ·  Programmierung",
+    "Übersicht|Anleitung|Alle|Suchen|Keine Treffer. Andere Kategorie wählen.|Design|Sprache|Nach oben|Nach unten|Zurücksetzen|Orange Taste zum Filtern · Ziehen zum Drehen|System|Hell|Dunkel|Glas|Zurück|Weiter|Anhalten|Abspielen|Schließen|Lokale Anleitung",
+    "Dateien|Git|Mobil|Programmierung",
+    {
+      "guide": "Wähle in der Verwaltung aus {count} Aktionen die gewünschten aus. Klicke mit der rechten Maustaste auf einen einzelnen Projektordner. Nur installierte Aktionen für erkannte Sprachen erscheinen. Die nötigen Werkzeuge werden vor jeder Ausführung geprüft. Ein separater Test ist ebenfalls möglich.",
+      "getPanel": "Öffne das Repository für dein System, wähle Code → Download ZIP und entpacke das gesamte Archiv. Öffne die unten genannte App in 管理面板 per Doppelklick. Dort liegen auch Quellcode und Projekt. Behalte den gesamten Plattformordner mit Skripten, Katalog und Funktionspaketen.",
+      "macPanel": "Auch .app und .command im Hauptordner öffnen das Fenster.",
+      "winPanel": "Alternativ öffne die .cmd im Hauptordner. Erforderlich sind .NET Framework 4.8 und Windows PowerShell 5.1. Oben wechselst du zwischen Installation und Deinstallation. In einem breiteren Fenster siehst du die Aktionen in zwei Spalten.",
+      "winActions": "Unter Flutter sind die Reparatur von Dart-Importen, Android-Pakete (APK / AAB), Linux-Abhängigkeitsupdates und flutter clean einzeln wählbar. Die Bereinigung für Android / OpenHarmony entfernt nur die Build-Dateien dieser Plattformen im aktuellen Projekt. Gemeinsame Caches bleiben erhalten.",
+      "panelTitle": "Menüverwaltung",
+      "panelPreview": "Die Aufnahmen zeigen das aktualisierte Windows-Panel. Die Vorschau in Windows PowerShell 5.1 hat 38 Pakete geladen und für alle 194 Aktionen Symbole angezeigt. „返回选择“ gibt die Auswahl zurück, ohne etwas zu installieren.",
+      "panelSelect": "Aktionen auswählen",
+      "panelSort": "Reihenfolge ändern",
+      "openFull": "Originalgröße anzeigen",
+      "reorderTitle": "Aktionen sortieren",
+      "reorder": "Klicke auf „✍️ Bearbeiten“. Verschiebe Zeilen mit ↑ ↓ oder ziehe sie an eine beliebige Stelle der Gruppe und klicke auf „✅ Fertig“. Hellgrün bewegt nach oben, Hellgelb nach unten. Nur ganz oben und ganz unten ist die jeweilige Richtung gesperrt. Unter Windows lässt sich jede Gruppe sortieren. Die Reihenfolge bleibt auf diesem PC gespeichert. Bei Flutter und Frontend sind Änderungen nur innerhalb einer Menüebene möglich. Der Explorer platziert die Haupteinträge der einzelnen Erweiterungen.",
+      "finderOrderTitle": "Menüreihenfolge unter MacOS",
+      "finderOrder": "Vorgabe ist Neu → Öffnen → Reparieren → Weitere Werkzeuge → Bereinigen oder löschen. Die 221 Aktionen verteilen sich auf 18 Gruppen. Innerhalb jeder Gruppe kannst du Kategoriegrenzen überschreiten. Nach dem Update der gemeinsamen App bleibt die gespeicherte Reihenfolge beim Rechtsklick auch bei ausgeblendeten Einträgen erhalten.",
+      "duringCleanupTitle": "Deinstallieren und aufräumen",
+      "duringCleanup": "Bei installierten Kopien kannst du die Bereinigung während der Deinstallation anfordern und umgekehrt. MacOS wartet auf die Freigabe der gemeinsamen App. Windows verwendet die ursprüngliche Auswahl und fährt nach erfolgreicher erster Aufgabe fort. Installation und Update sind erst danach wieder möglich.",
+      "name": "Sprache",
+      "markers": "Merkmale im Projektordner",
+      "actions": "Verfügbare Aktionen",
+      "jvm": "pom.xml oder Gradle-Projekt mit Java, außer Android",
+      "title": "Programmierwerkzeuge",
+      "doctor": "Toolchain prüfen",
+      "fetch": "Abhängigkeiten abrufen",
+      "check": "Code prüfen",
+      "debug": "Debug-Build erstellen",
+      "release": "Release-Build erstellen",
+      "run": "Projekt ausführen",
+      "test": "Tests ausführen",
+      "fmt": "Formatierung prüfen",
+      "clippy": "Code analysieren",
+      "doc": "Dokumentation erstellen",
+      "clean": "Build-Artefakte entfernen",
+      "resolve": "Abhängigkeiten auflösen",
+      "build": "Projekt erstellen",
+      "download": "Abhängigkeiten herunterladen",
+      "tidy": "Abhängigkeiten bereinigen",
+      "configure": "Build konfigurieren",
+      "install": "Abhängigkeiten installieren",
+      "verify": "Abhängigkeiten prüfen",
+      "tasks": "Aufgaben auflisten",
+      "venv": "Virtuelle Umgebung erstellen",
+      "package": "Distributionspakete erstellen"
+    }
+  ],
+  "ru": [
+    "Контекстное меню",
+    "Файлы  ·  Git  ·  Мобильные  ·  Программирование",
+    "Каталог|Инструкция|Все|Поиск|Ничего не найдено. Смените категорию.|Тема|Язык|Наверх|Вниз|Сбросить|Оранжевая кнопка — фильтр · Потяните для поворота|Системная|Светлая|Тёмная|Стекло|Назад|Далее|Пауза|Воспроизвести|Закрыть|Локальная справка",
+    "Файлы|Git|Мобильные|Программирование",
+    {
+      "guide": "Выберите в панели управления нужные действия из {count} и установите их. Щёлкните правой кнопкой мыши по одной корневой папке проекта. В меню появятся установленные действия для распознанных языков. Перед запуском программа проверит нужные инструменты. Проверку можно запустить отдельно.",
+      "getPanel": "Откройте репозиторий для своей системы, выберите Code → Download ZIP и распакуйте архив целиком. В папке 管理面板 дважды нажмите на указанное ниже приложение. Рядом лежат проект и исходный код. Сохраните всю папку платформы со сценариями, каталогом и пакетами функций.",
+      "macPanel": "Также подойдут файлы .app и .command в корневой папке.",
+      "winPanel": "Можно открыть .cmd в корневой папке. Требуются .NET Framework 4.8 и Windows PowerShell 5.1. Вверху можно переключаться между установкой и удалением. Расширьте окно, чтобы увидеть действия в двух столбцах.",
+      "winActions": "В Flutter можно отдельно выбрать исправление импортов Dart, сборку пакетов Android (APK / AAB), обновление зависимостей Linux и flutter clean. Очистка Android / OpenHarmony удаляет только результаты сборки этих платформ в текущем проекте и сохраняет общие кеши.",
+      "panelTitle": "Панель управления",
+      "panelPreview": "На снимках показана обновлённая панель Windows. В режиме предпросмотра Windows PowerShell 5.1 загружено 38 пакетов и отображены значки всех 194 действий. Кнопка «返回选择» возвращает выбор без установки.",
+      "panelSelect": "Выбор действий",
+      "panelSort": "Порядок действий",
+      "openFull": "Открыть оригинал",
+      "reorderTitle": "Порядок действий в группе",
+      "reorder": "Нажмите «✍️ Правка». Перемещайте строки на один шаг кнопками ↑ ↓ или перетащите в любое место группы и нажмите «✅ Готово». Светло-зелёная кнопка перемещает вверх, светло-жёлтая вниз. Нельзя поднять только первую строку и опустить последнюю. В Windows можно менять порядок в любой группе. Панель сохраняет его на этом компьютере. В меню Flutter и фронтенда действия перемещаются в пределах одного уровня. Позиции пунктов верхнего уровня разных расширений определяет Проводник.",
+      "finderOrderTitle": "Порядок меню в MacOS",
+      "finderOrder": "Исходный порядок — Создать → Открыть → Исправить → Другие инструменты → Очистить или удалить. Всего 221 действий в 18 группах. Внутри группы можно пересекать границы категорий. После обновления общего приложения меню по правому щелчку сохраняет порядок и при скрытии части действий.",
+      "duringCleanupTitle": "Удаление и очистка",
+      "duringCleanup": "Если используется установленная копия, во время удаления можно запросить очистку и наоборот. MacOS ждёт снятия блокировки общего приложения. Windows сохраняет исходный выбор и продолжает работу после успешного завершения первой задачи. Установка и обновление доступны после завершения обеих задач.",
+      "name": "Язык",
+      "markers": "Признаки в корне проекта",
+      "actions": "Доступные действия",
+      "jvm": "pom.xml или проект Gradle с Java, кроме Android",
+      "title": "Инструменты программирования",
+      "doctor": "Проверить инструментарий",
+      "fetch": "Получить зависимости",
+      "check": "Проверить код",
+      "debug": "Собрать для отладки",
+      "release": "Собрать для выпуска",
+      "run": "Запустить проект",
+      "test": "Запустить тесты",
+      "fmt": "Проверить форматирование",
+      "clippy": "Выполнить статический анализ",
+      "doc": "Создать документацию",
+      "clean": "Очистить результаты сборки",
+      "resolve": "Разрешить зависимости",
+      "build": "Собрать проект",
+      "download": "Скачать зависимости",
+      "tidy": "Упорядочить зависимости",
+      "configure": "Настроить сборку",
+      "install": "Установить зависимости",
+      "verify": "Проверить зависимости",
+      "tasks": "Показать список задач",
+      "venv": "Создать виртуальное окружение",
+      "package": "Собрать пакеты для распространения"
+    }
+  ],
+  "ko": [
+    "상황에 맞는 메뉴",
+    "파일  ·  Git  ·  모바일  ·  프로그래밍",
+    "기능 목록|사용 안내|전체|이름 또는 용도 검색|검색 결과가 없습니다. 다른 분류를 선택하세요.|테마|언어|맨 위|맨 아래|초기화|주황색 버튼으로 필터링 · 드래그하여 회전|시스템|라이트|다크|유리|이전|다음|일시 정지|재생|닫기|로컬 안내",
+    "파일|Git|모바일|프로그래밍",
+    {
+      "guide": "관리 화면에서 {count}개 작업 중 필요한 항목을 선택해 설치하세요. 프로젝트 루트 폴더 하나를 마우스 오른쪽 버튼으로 클릭하면 감지된 언어의 설치된 작업만 표시됩니다. 실행 전에 필요한 도구를 확인하며 진단만 따로 실행할 수도 있습니다.",
+      "getPanel": "사용하는 운영체제의 저장소에서 Code → Download ZIP을 선택하고 전체 압축을 풉니다. 管理面板 폴더에서 아래 앱을 두 번 클릭하세요. 소스와 프로젝트도 같은 폴더에 있습니다. 스크립트, 목록, 기능 패키지가 필요하므로 플랫폼 폴더 전체를 유지하세요.",
+      "macPanel": "루트 폴더의 .app 또는 .command로도 열 수 있습니다.",
+      "winPanel": "루트의 .cmd로도 열 수 있습니다. .NET Framework 4.8과 Windows PowerShell 5.1이 필요합니다. 상단에서 설치와 제거를 전환할 수 있습니다. 창을 넓히면 기능이 두 열로 표시됩니다.",
+      "winActions": "Flutter에서 Dart 가져오기 수정, Android 패키징(APK / AAB), Linux 의존성 업데이트, flutter clean을 각각 선택할 수 있습니다. Android / OpenHarmony 정리는 현재 프로젝트에서 두 플랫폼의 빌드 결과물만 삭제하며 다른 플랫폼의 결과물과 공유 캐시는 유지합니다.",
+      "panelTitle": "관리 패널",
+      "panelPreview": "새 Windows 관리 패널을 캡처한 화면입니다. Windows PowerShell 5.1 미리보기에서 패키지 38개를 불러왔으며 기능 194개 모두에 아이콘이 표시되었습니다. 「返回选择」 버튼은 설치 없이 선택 결과만 반환합니다.",
+      "panelSelect": "기능 선택",
+      "panelSort": "순서 변경",
+      "openFull": "원본 보기",
+      "reorderTitle": "그룹 내 순서 변경",
+      "reorder": "‘✍️ 편집’을 선택하고 ↑ ↓로 한 줄씩 옮기거나 그룹 내 원하는 위치로 드래그한 후 ‘✅ 완료’를 누릅니다. 연녹색은 위로, 연노란색은 아래로 이동합니다. 첫 줄의 위쪽과 마지막 줄의 아래쪽만 비활성화됩니다. Windows에서는 모든 그룹의 순서를 조정할 수 있으며 설정은 이 PC에 저장됩니다. Flutter와 프런트엔드 메뉴에서는 같은 단계 안에서만 옮길 수 있습니다. 각 확장 기능의 최상위 메뉴 위치는 파일 탐색기가 정합니다.",
+      "finderOrderTitle": "MacOS 메뉴 순서",
+      "finderOrder": "기본 순서는 새로 만들기 → 열기 → 복구 → 기타 도구 → 정리 또는 삭제입니다. 총 18개 그룹에 221개 항목이 있습니다. 그룹 내에서는 기본 분류를 넘어 옮길 수 있습니다. 통합 앱을 업데이트한 후 다시 우클릭하면 저장된 순서가 적용되며 일부 항목이 숨겨져도 나머지 순서는 유지됩니다.",
+      "duringCleanupTitle": "제거 및 정리",
+      "duringCleanup": "설치된 사본을 사용하는 경우 제거 중에 빌드 결과물 정리를 요청하거나 정리 중에 제거를 요청할 수 있습니다. MacOS는 공유 앱의 잠금이 풀릴 때까지 기다립니다. Windows는 첫 작업이 성공하면 처음 선택한 항목으로 다음 작업을 실행합니다. 두 작업이 끝나면 설치하거나 업데이트할 수 있습니다.",
+      "name": "언어",
+      "markers": "프로젝트 루트 표시 파일",
+      "actions": "사용 가능한 작업",
+      "jvm": "pom.xml 또는 Java를 사용하는 Gradle 프로젝트(Android 제외)",
+      "title": "프로그래밍 언어 개발 도구",
+      "doctor": "도구 모음 진단",
+      "fetch": "의존성 가져오기",
+      "check": "코드 검사",
+      "debug": "디버그 빌드",
+      "release": "릴리스 빌드",
+      "run": "프로젝트 실행",
+      "test": "테스트 실행",
+      "fmt": "서식 검사",
+      "clippy": "정적 코드 분석",
+      "doc": "문서 생성",
+      "clean": "빌드 결과물 정리",
+      "resolve": "의존성 해결",
+      "build": "프로젝트 빌드",
+      "download": "의존성 다운로드",
+      "tidy": "의존성 정리",
+      "configure": "빌드 구성",
+      "install": "의존성 설치",
+      "verify": "의존성 검사",
+      "tasks": "작업 목록 보기",
+      "venv": "가상 환경 만들기",
+      "package": "배포 패키지 빌드"
+    }
+  ]
+}</script>
+</body>
+</html>

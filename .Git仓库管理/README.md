@@ -30,13 +30,17 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-用一个 [**Python**](https://www.python.org) GUI 集中管理父子嵌套 [**Git**](https://git-scm.com/) 仓库：下载子模块、对齐父仓引用、发现并补齐 `.gitmodules`。进入面板只扫描，写操作必须先预览、再确认；不自动提交或推送。缓存清理由现有双端系统扩展负责，本面板不再重复提供。
+> 当前总行数：88（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[**MacOS**](https://www.apple.com/macos/) 和 [**Windows**](https://www.microsoft.com/windows) 共用 [**PySide6**](https://doc.qt.io/qtforpython-6/) 源码，分别使用本平台构建入口。源代码、构建入口和当前产物随本目录对应交付；实际验证与待核范围见 [资产盘点](../项目相关报告/Git父子仓管理-界面资产盘点.md)。
-
-本目录仅保留可追溯的源码、构建入口与产物，使用以点号开头的隐藏目录名；日常打开面板只需双击父仓根目录可见的 MacOS 或 Windows 启动器。
+用一个 [**Python**](https://www.python.org) GUI 集中管理父子嵌套 [**Git**](https://git-scm.com/) 仓库：下载子模块、对齐父仓引用、发现并补齐 `.gitmodules`。
 
 ## 一、<span id="launch">打开面板</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+进入面板只扫描，写操作必须先预览、再确认；不自动提交或推送。缓存清理由现有双端系统扩展负责，本面板不再重复提供。
+
+[**MacOS**](https://www.apple.com/macos/) 和 [**Windows**](https://www.microsoft.com/windows) 共用 [**PySide6**](https://doc.qt.io/qtforpython-6/) 源码，分别使用本平台构建入口。源代码、构建入口和当前产物随本目录对应交付；实际验证与待核范围见 [资产盘点](../.项目相关报告/Git父子仓管理-界面资产盘点.md)。
+
+本目录仅保留可追溯的源码、构建入口与产物，使用以点号开头的隐藏目录名；日常打开面板只需双击父仓根目录可见的 MacOS 或 Windows 启动器。
 
 - MacOS：双击根目录 [【MacOS】🧩Git仓库管理.command](../【MacOS】🧩Git仓库管理.command)。
 - Windows：双击根目录 [【Windows】🧩Git仓库管理.cmd](../【Windows】🧩Git仓库管理.cmd)。
@@ -84,7 +88,7 @@
 - 语言：简体中文、繁体中文、藏文、英文、日文、法文、西班牙文、德文、俄罗斯文、韩文；默认简体中文，切换立即刷新现有界面。
 - 主题：白天、黑夜、跟随系统；默认跟随系统，监听系统外观变化，手动主题不被覆盖。
 - 两项选择通过 `QSettings("Jobs", "JobsGitManager")` 保存到当前用户配置，在重启后恢复，不写入被管理仓库。
-- 本轮的控件、字体与目标平台实际验证状态按 [资产盘点](../项目相关报告/Git父子仓管理-界面资产盘点.md#validation) 记录；翻译目录齐全不代表每种语言都经过母语审校。
+- 本轮的控件、字体与目标平台实际验证状态按 [资产盘点](../.项目相关报告/Git父子仓管理-界面资产盘点.md#validation) 记录；翻译目录齐全不代表每种语言都经过母语审校。
 
 ## 五、<span id="source">源码与目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -140,7 +144,7 @@ py -3.13 -m venv .venv
 - Windows：双击 [【Windows】📦生成exe.bat](./【Windows】📦生成exe.bat/【Windows】📦生成exe.bat)，在 Windows 生成 `.exe` 及分发包；MacOS 不交叉伪造 Windows EXE。
 - 构建前打印内置自述并确认，检查已有依赖；缺少必需依赖时先说明，再按回车安装／非空取消处理，不主动升级健康环境。
 - 产物位于 `dist/<平台>/YYYY.MM.DD HH-mm-ss/`，成功验证后更新本平台 `latest-*.json` 和入口；失败不发布失效入口。构建只清理本工具当前平台旧输出和对应manifest，保留另一端产物；不清理仓库、用户数据或其它工具。
-- 构建成功后打开产物所在目录并启动本次应用；源码运行和打开 DMG 不能代替启动 App。实际产物、系统架构、构建与启动证据见 [资产盘点](../项目相关报告/Git父子仓管理-界面资产盘点.md#validation)。
+- 构建成功后打开产物所在目录并启动本次应用；源码运行和打开 DMG 不能代替启动 App。实际产物、系统架构、构建与启动证据见 [资产盘点](../.项目相关报告/Git父子仓管理-界面资产盘点.md#validation)。
 
 本轮已重建 `1.0.1` MacOS ARM64，生成 `dist/MacOS/2026.11.18 10-31-02/`：
 
@@ -151,7 +155,7 @@ py -3.13 -m venv .venv
 | 源码对应记录 | [build-info.json](<./dist/MacOS/2026.11.18 10-31-02/build-info.json>)：Python3.13.18、本次依赖版本、冻结启动`rows=10`及6模块SHA-256已核对 |
 | Windows | 源码、启动器和本机打包入口齐备；尚未生成EXE，也未完成Windows桌面验收 |
 
-本轮 `1.0.1` 冻结与根入口原生启动通过，均识别当前10个子仓；6模块源码摘要和包内SVG对应，ad-hoc签名深度严格校验与本轮DMG CRC通过。上一版无源码中文空格搬迁只属历史基线；本轮未重复搬迁、公证、真实AirDrop／跨机分发和其它系统架构验证，详见[当前证据](../项目相关报告/Git父子仓管理-界面资产盘点.md#validation)。
+本轮 `1.0.1` 冻结与根入口原生启动通过，均识别当前10个子仓；6模块源码摘要和包内SVG对应，ad-hoc签名深度严格校验与本轮DMG CRC通过。上一版无源码中文空格搬迁只属历史基线；本轮未重复搬迁、公证、真实AirDrop／跨机分发和其它系统架构验证，详见[当前证据](../.项目相关报告/Git父子仓管理-界面资产盘点.md#validation)。
 
 ## 八、<span id="differences">旧入口迁移与能力差异</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -172,6 +176,6 @@ Git 后端回归仅使用临时本地父子仓，不联网、不写真实业务�
 python3.13 -B -m unittest discover -s JobsGitManager/tests -p 'test_*.py' -v
 ```
 
-上一版验证基线为后端24项隔离回归、GUI十语言／三主题、40种计划翻译组合、20项长文案复选框及MacOS冻结／搬迁／根入口启动检查；这些结果属于上一版，不冒充本次界面调整后的完整回归。本次只核对四项顶部界面要求、十语言头部布局、源码与重建成品、原生启动及资源打包，结果见[本轮界面资产盘点](../项目相关报告/Git父子仓管理-界面资产盘点.md#validation)。真实远端下载、真实业务仓写入、Windows本机成品及真实跨机验收未执行。
+上一版验证基线为后端24项隔离回归、GUI十语言／三主题、40种计划翻译组合、20项长文案复选框及MacOS冻结／搬迁／根入口启动检查；这些结果属于上一版，不冒充本次界面调整后的完整回归。本次只核对四项顶部界面要求、十语言头部布局、源码与重建成品、原生启动及资源打包，结果见[本轮界面资产盘点](../.项目相关报告/Git父子仓管理-界面资产盘点.md#validation)。真实远端下载、真实业务仓写入、Windows本机成品及真实跨机验收未执行。
 
 <a id="🔚" href="#前言">返回前言</a>
