@@ -19,7 +19,6 @@
     if (e.target.closest('button')) expanded(false)
   })
   const narrow = matchMedia('(max-width: 1240px)')
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const scroller = document.scrollingElement
   const current = () => links.find(a => a.hash === location.hash)
   function expanded(open) {
@@ -120,7 +119,8 @@
     const a = event.target.closest('a')
     if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    window.scrollTo({top:a === up ? 0 : scroller.scrollHeight, behavior:reduced.matches?'instant':'smooth'})
+    window.scrollTo({top:a === up ? 0 : scroller.scrollHeight, behavior:'instant'})
+    update()
   }
   const sizes = new ResizeObserver(layout)
   sizes.observe(header)

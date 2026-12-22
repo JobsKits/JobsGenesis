@@ -104,7 +104,7 @@ footer{padding:26px 0 38px;color:var(--muted);border-top:1px solid var(--line);f
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){:root[data-theme=glass] :is(.item,.finder,.control){background:var(--surface);backdrop-filter:none}}
 
-.entries:not([hidden])+#languages{border-top:1px solid var(--line);margin-top:36px;padding-top:32px}
+.directory-content:has(.entries:not([hidden]))+#languages{border-top:1px solid var(--line);margin-top:36px;padding-top:32px}
 #languages{padding-top:12px;scroll-margin-top:16px}
 #language-title{font-size:clamp(20px,2vw,26px);letter-spacing:-.025em;line-height:1.4;margin:0}
 .platforms{display:flex;flex-wrap:wrap;column-gap:24px}

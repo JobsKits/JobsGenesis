@@ -50,10 +50,27 @@
 
   // Keep labels literal even when a command includes quotes, angle brackets or Mermaid operators.
   const literal = value => value.replace(/[\r\n]+/g,' ').replace(/[#"'<>;&%]/g,c => '#'+c.charCodeAt(0)+';')
-  function diagram(entry) {
-    const steps = entry.steps.map(literal)
-    const dark = document.documentElement.hasAttribute('data-dark')
-    const lines = ['flowchart TB', '  s0(["'+steps[0]+'"]):::start']
+  // A step points to its successor, a yes/no pair, or a terminal success/stop state.
+  function routes(steps, next) {
+    const lines = []
+    next.forEach((target, i) => {
+      const text = '"'+steps[i]+'"'
+      const node = '  s'+i
+      if (Array.isArray(target)) {
+        lines.push(node+'('+text+'):::question',
+          node+' -->|'+words.yes+'| s'+target[0],
+          node+' -->|'+words.no+'| s'+target[1])
+      } else if (typeof target === 'boolean') {
+        lines.push(node+'(['+text+']):::'+(target?'done':'stop'))
+      } else {
+        const label = i===0?'(['+text+']):::start':'['+text+']:::action'
+        lines.push(node+label+' --> s'+target)
+      }
+    })
+    return lines
+  }
+  function sequence(steps, entry) {
+    const lines = ['  s0(["'+steps[0]+'"]):::start']
     let arrow = '  s0 --> '
     if (entry.decision && entry.failure) {
       lines.push('  s0 --> test{"'+literal(entry.decision)+'"}:::question',
@@ -65,6 +82,13 @@
       lines.push(arrow+'s'+i+(last?'(["':'["')+steps[i]+(last?'"]):::done':'"]:::action'))
       arrow = '  s'+i+' --> '
     }
+    return lines
+  }
+  function diagram(entry) {
+    const steps = entry.steps.map(literal)
+    const dark = document.documentElement.hasAttribute('data-dark')
+    const nodes = entry.next ? routes(steps,entry.next) : sequence(steps,entry)
+    const lines = ['flowchart TB', ...nodes]
     const colors = dark
       ? ['#193c60,#83bbff,#daedff','#242f40,#8d9daf,#eff5ff','#493317,#ffbd66,#ffecd2','#492934,#fd97a7,#ffdfdf','#103e35,#56cdab,#c5ffeb']
       : ['#e3efff,#4879c9,#173f80','#ffffff,#8498af,#1d314c','#fff1d8,#d58a2a,#733e0c','#ffebed,#ce6371,#8c2833','#d9f6ea,#28a281,#075844']
@@ -106,13 +130,19 @@
         startOnLoad:false, securityLevel:'strict', suppressErrorRendering:true,
         theme:document.documentElement.hasAttribute('data-dark')?'dark':'neutral',
         fontFamily:'system-ui, sans-serif', fontSize:16, htmlLabels:false,
-        flowchart:{useMaxWidth:false,htmlLabels:false,wrappingWidth:325,rankSpacing:28,nodeSpacing:25,padding:12,diagramPadding:18}
+        flowchart:{useMaxWidth:false,htmlLabels:false,wrappingWidth:325,
+          rankSpacing:active.next?16:28,nodeSpacing:active.next?14:25,
+          padding:active.next?8:12,diagramPadding:active.next?10:18}
       })
       const {svg} = await mermaid.render('workflow-'+version,code)
       if (version !== revision) return
       graph.innerHTML = svg
       graph.firstElementChild.setAttribute('aria-label',active.name)
-      unmount = window.JobsDiagramViewport.mount(graph, {onZoom: value => {
+      // Keep multi-step branches readable, allowing vertical panning on short screens.
+      const {width,height} = graph.firstElementChild.viewBox.baseVal
+      const fit = Math.min(graph.clientWidth/width,graph.clientHeight/height,1)
+      const initialZoom = active.next && fit>0 ? Math.min(graph.clientWidth/width,1)/fit : 1
+      unmount = window.JobsDiagramViewport.mount(graph, {initialZoom,onZoom: value => {
         controls[0].disabled = value <= .5
         controls[1].textContent = Math.round(value*100)+'%'
         controls[2].disabled = value >= 5
@@ -138,7 +168,7 @@
     }
     if (entry) {
       picker.value = entry.id
-      for (const option of list.children) {
+      for (const option of list.querySelectorAll('button')) {
         if (option.value === entry.id) option.setAttribute('aria-current','true')
         else option.removeAttribute('aria-current')
       }
@@ -167,7 +197,7 @@
     find('#flow-count').textContent = matches.length+' / '+library[os].length
     list.replaceChildren()
     picker.replaceChildren()
-    let currentGroup, options
+    let currentGroup, options, block
     for (const entry of matches) {
       if (currentGroup !== entry.group) {
         currentGroup = entry.group
@@ -176,13 +206,15 @@
         picker.append(options)
         const title = document.createElement('h4')
         title.textContent = currentGroup
-        list.append(title)
+        block = document.createElement('div')
+        block.append(title)
+        list.append(block)
       }
       const button = document.createElement('button')
       button.textContent = entry.name
       button.value = entry.id
       button.onclick = () => select(entry)
-      list.append(button)
+      block.append(button)
       options.append(new Option(entry.name,entry.id))
     }
     list.scrollTop = 0

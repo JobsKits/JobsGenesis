@@ -29,7 +29,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：126（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：174（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 面向开发工作的桌面右键扩展分类目录；本目录没有独立 Git，各平台源码由各自仓库管理。
 
@@ -37,14 +37,14 @@
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、平台与能力 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-[双端回归与 221 项对照表](./.项目相关报告/双端右键菜单回归巡检.md#matrix)　Windows 的 38 个包提供 194 个开关。Flutter 可分别勾选 Android 打包、Linux 依赖升级、Dart 相对导入修复及当前项目清理。
+[双端回归与 224 项对照表](./.项目相关报告/双端右键菜单回归巡检.md#matrix)　Windows 的 41 个包提供 197 个开关。Flutter 可分别勾选 Android 打包、Linux 依赖升级、Dart 相对导入修复及当前项目清理。
 
 [**OS@Extension 官网**](https://jobskits.github.io/JobsGenesis/) · [官网说明](./官网/README.md) · [按安装项查看脚本工作流](./官网/index.html#workflows) · [部署记录](https://github.com/JobsKits/JobsGenesis/actions/workflows/website-pages.yml)
 
 | 平台 | 当前功能覆盖 |
 | --- | --- |
-| [macOS Finder](./MacOS@Extension/README.md) | IDE 打开、本地和 GitHub 建仓 / 配置 Git 过滤器 / 仅push / 拉取 / 提交回退 / 远端地址、路径复制、新建空文件、同名脚本包快捷入口、单文件 SHA-256、添加执行权限 / 移除执行权限、隐藏／显示所选文件与文件夹、发送到外部磁盘或网络卷、终端 / Pod / CodeGraph / 空白提交、桌面开发环境更新（update）、文件分卷合并与拆分、Flutter 工具组，iOS / Android / Harmony 模拟器创建及 Android / Harmony 模拟器检测与修复。 |
-| [Windows 文件资源管理器](./WindowsOS@Extension/README.md) | IDE 打开、本地和 GitHub 建仓 / 配置 Git 过滤器 / 仅push / 提交回退 / 其它 Git 操作、路径 / 终端、文件分卷合并与拆分、同名脚本包快捷入口、单文件 SHA-256、添加执行权限 / 移除执行权限、隐藏文件显示切换、隐藏／显示所选文件与文件夹、Flutter 工具组，Android / Harmony 模拟器创建及检测与修复；没有 iOS 模拟器和 Xcode 构建。 |
+| [macOS Finder](./MacOS@Extension/README.md) | IDE 打开、本地和 GitHub 建仓 / 配置 Git 过滤器 / 暂存 / 提交 / 组合推送 / 仅push / 拉取 / 提交回退 / 远端地址、路径复制、新建空文件、同名脚本包快捷入口、单文件 SHA-256、添加执行权限 / 移除执行权限、隐藏／显示所选文件与文件夹、发送到外部磁盘或网络卷、终端 / Pod / CodeGraph、桌面开发环境更新（update）、文件分卷合并与拆分、Flutter 工具组，iOS / Android / Harmony 模拟器创建及 Android / Harmony 模拟器检测与修复。 |
+| [Windows 文件资源管理器](./WindowsOS@Extension/README.md) | IDE 打开、本地和 GitHub 建仓 / 配置 Git 过滤器 / 暂存 / 提交 / 组合推送 / 仅push / 提交回退 / 其它 Git 操作、路径 / 终端、文件分卷合并与拆分、同名脚本包快捷入口、单文件 SHA-256、添加执行权限 / 移除执行权限、隐藏文件显示切换、隐藏／显示所选文件与文件夹、Flutter 工具组，Android / Harmony 模拟器创建及检测与修复；没有 iOS 模拟器和 Xcode 构建。 |
 
 **Windows 版本限制：** 资源管理器扩展当前以 Windows 10 / 11 图形桌面及系统 PowerShell 5.1 Desktop 为目标，完整实机验收尚未完成；XP / Vista / Windows 8 不支持当前入口。Windows 7 SP1 / 8.1 补装 WMF 5.1 后仅可探索基础静态菜单，不能视为支持承诺。Windows 11 在“显示更多选项”内使用；x86 / ARM64、原生菜单编译及 SDK / 模拟器业务另有限制，无统一最低 build 保证。测试前阅读 [Windows 版本矩阵与虚拟机边界](./WindowsOS@Extension/README.md#windows-compatibility)。
 
@@ -147,7 +147,7 @@ macOS 可选 Android、iOS、macOS、Web、HarmonyOS 和 WindowsOS。Windows 可
 
 ### 1.2、<span id="仓库初始化与推送">仓库初始化与推送</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-**Git 文件夹右键菜单**　在 [macOS Finder](./MacOS@Extension/README.md) 或 [Windows 资源管理器](./WindowsOS@Extension/README.md) 里，右键单个文件夹。只认这个文件夹直属的 `.git`，父仓或子仓不改变判定。普通子目录也能单独建仓。
+**Git 文件夹右键菜单**　在 [macOS Finder](./MacOS@Extension/README.md) 或 [Windows 资源管理器](./WindowsOS@Extension/README.md) 里，右键单个文件夹。三项建仓入口与「仅push」按本层 `.git` 判断。日常暂存和提交操作按最近工作树执行。
 
 | 所选文件夹 | 右键入口 | 操作 | 独立说明 |
 | --- | --- | --- | --- |
@@ -155,19 +155,77 @@ macOS 可选 Android、iOS、macOS、Web、HarmonyOS 和 WindowsOS。Windows 可
 | 本层无 `.git` | 🐙 仅创建GitHub远程仓库 | 只在当前 GitHub 账号下创建公开空仓。显示网址后回车打开网页，保留本地文件夹原样 | [macOS](./MacOS@Extension/【MacOS】仅创建GitHub远程仓库/README.md) · [Windows](./WindowsOS@Extension/【WindowsOS】仅创建GitHub远程仓库/README.md) |
 | 本层无 `.git` | 🚀 创建GitHub仓库并同步 | 先创建公开空仓，自动使用新地址。随后初始化本地仓库、首次提交并询问是否推送 | [macOS](./MacOS@Extension/【MacOS】创建GitHub仓库并同步/README.md) · [Windows](./WindowsOS@Extension/【WindowsOS】创建GitHub仓库并同步/README.md) |
 | 普通文件夹或仓库根目录 | 🧰 配置 Git 过滤器 | 预置或启用 Markdown 折叠目录与前言有效行数。只处理所选目录 | [macOS](<./MacOS@Extension/【MacOS】配置 Git 过滤器/README.md>) · [Windows](<./WindowsOS@Extension/【WindowsOS】配置 Git 过滤器/README.md>) |
+| 有效工作树内的文件夹 | 🌿 Git操作 → ➕ 仅add | 只暂存新增、修改和删除，不提交、不推送 | [macOS](./MacOS@Extension/【MacOS】仅add/README.md) · [Windows](./WindowsOS@Extension/【WindowsOS】仅add/README.md) |
+| 有效工作树内的文件夹 | 🌿 Git操作 → 📝 add+commit | 暂存后询问提交说明，完成本地提交后停止 | [macOS](./MacOS@Extension/【MacOS】add+commit/README.md) · [Windows](./WindowsOS@Extension/【WindowsOS】add+commit/README.md) |
+| 有效工作树内的文件夹 | 🌿 Git操作 → 🚀 add+commit+push | 暂存整个工作树，询问说明并提交，确认后推送当前分支 | [macOS](./MacOS@Extension/【MacOS】add+commit+push/README.md) · [Windows](./WindowsOS@Extension/【WindowsOS】add+commit+push/README.md) |
+| 有效工作树内的文件夹 | 🌿 Git操作 → 📤 commit+push | 只提交暂存区，确认后推送，保留未暂存的改动 | [macOS](./MacOS@Extension/【MacOS】commit+push/README.md) · [Windows](./WindowsOS@Extension/【WindowsOS】commit+push/README.md) |
+| 已初始化的仓库 | 打开 Git 远程地址 | 缺少远端时先粘贴地址或创建公开空仓，写回 `origin` 后打开网页 | [macOS](<./MacOS@Extension/【MacOS】打开 Git 远程地址/README.md>) · [Windows](<./WindowsOS@Extension/【WindowsOS】打开 Git 远程地址/README.md>) |
+| 已初始化的仓库 | 复制 Git 远程地址 | 缺少远端时先粘贴地址或创建公开空仓，写回 `origin` 后复制原始地址 | [macOS](<./MacOS@Extension/【MacOS】复制 Git 远程地址/README.md>) · [Windows](<./WindowsOS@Extension/【WindowsOS】复制 Git 远程地址/README.md>) |
 | 本层是有效工作树根 | 🌿 Git操作 → ⏫ 仅push | 实时查询 `origin`。有分支时用 `fzf` 单选，只有查到零个分支时才手填，回车默认 `main`。推送同名本地分支并设置上游，缺少同名分支时停止 | [macOS](./MacOS@Extension/【MacOS】仅push/README.md) · [Windows](./WindowsOS@Extension/【WindowsOS】仅push/README.md) |
+
+**还没配置远端**　执行 `git init` 后，选择「打开 Git 远程地址」或「复制 Git 远程地址」。可以粘贴不含密码或令牌的 `HTTPS` 或 `SSH` 地址。没有现成地址时，在地址提示处直接回车，再按回车同意创建 GitHub **公开空仓库**。在确认处输入其他内容可取消。核对 `gh` 账号后，仓库名回车使用工作树根目录名，也可以手填。新建时会核对公开状态和仓库地址。复核本仓仍无远端后，写入 `origin`，再继续打开网页或复制原始地址。中途可按 `Ctrl+C` 停止。两项操作均不提交、不推送。
+
+```mermaid
+flowchart TD
+    A["打开或复制 Git 远程地址"] --> B{"已配置远端？"}
+    B -->|是| C["沿用现有远端选择规则"]
+    B -->|否| D["终端询问远程地址"]
+    D -->|粘贴| E{"HTTPS 或 SSH 地址有效？"}
+    E -->|否| D
+    D -->|空回车| F{"创建公开 GitHub 仓库？"}
+    F -->|取消| X["停止，不写入 origin"]
+    F -->|回车同意| G["核对账号与仓库名<br/>默认工作树根目录名"]
+    G --> H["创建公开空仓，核对公开状态和地址"]
+    H --> I{"校验通过且本仓仍无远端？"}
+    E -->|是| I
+    I -->|否| X
+    I -->|是| J["新增并复核 origin"]
+    J --> K{"原来选择的动作？"}
+    C --> K
+    K -->|打开| L["打开仓库网页"]
+    K -->|复制| M["复制原始地址"]
+```
+
+**暂存范围**　带 `add` 的三个入口从所选文件夹定位最近的工作树根，在根目录执行 `git add -A -- .`。即使右键的是子目录，也会暂存整个工作树的新增、修改和删除，包含未被忽略的隐藏文件。不会强制添加被忽略的未跟踪文件。已有的部分暂存也会更新。只想提交已挑好的内容时，用「commit+push」。
+
+**提交说明**　三项包含 `commit` 的操作都会询问说明。输入文字后按回车提交，直接回车使用空说明。暂存区没有改动时也可创建无文件变化的提交。要取消请按 `Ctrl+C`。
+
+**推送目标**　「add+commit+push」和「commit+push」使用当前分支的上游，未设置上游时使用 `origin` 的同名分支。提交后再按回车推送并设置上游，输入其他内容则只保留本地提交。推送失败后，直接回车只重试推送，不会再次暂存或提交。
+
+```mermaid
+flowchart TD
+    A["核对工作树根，含 push 时预检目标"] --> B{"入口包含 add？"}
+    B -->|是| C["从仓库根执行 git add -A -- ."]
+    C -->|仅add| X["保留暂存结果"]
+    B -->|commit+push| D["沿用当前暂存区"]
+    C -->|包含 commit| E["询问提交说明，空回车留空"]
+    D --> E
+    E --> F["提交一次，允许无文件改动"]
+    F -->|add+commit| G["仅保留本地提交"]
+    F -->|包含 push| M{"回车确认推送？"}
+    M -->|非空| G
+    M -->|是| H{"原提交、分支和推送目标仍一致？"}
+    H -->|否| I["停止，保留已完成的操作"]
+    H -->|是| J{"推送成功？"}
+    J -->|是| K["推送完成"]
+    J -->|否| L{"回车重试推送？"}
+    L -->|是| H
+    L -->|否| I
+```
+
+[双端 Git 操作与安装开关](./.项目相关报告/右键真实目标资产盘点.md#git-actions) · [官网脚本工作流](./官网/index.html#workflows)
 
 **新建的 GitHub 仓库一律公开（Public）。** 仅创建远程仓库不会上传本地文件。选择创建并同步时，确认推送后任何人都能查看提交内容。已有仓库的可见性保持不变。
 
 两种本地建仓流程都先展示暂存摘要。首次暂存普通文件、根 `.gitignore` 和 `.github/` 中未被忽略的文件。命中过滤器规则时，另加根 `.gitattributes` 与 `.jobs-markdown-toc/` 中的转换工具、清单及说明。工作区和提交使用同一份属性与清单，只登记实际纳入的文档。其余顶层隐藏项和忽略项继续排除。提交说明和分支名直接回车分别使用 `first commit` 和 `main`。同步时直接回车推送，输入任意字符后回车则保留本地提交和 `origin`、跳过推送。已有 GitHub 仓库的 HTTPS 地址带或不带 `.git` 均可。创建 GitHub 仓库需先登录 [**GitHub CLI**](https://cli.github.com/)，在两个 GitHub 建仓入口核对账号和仓库名。**直接回车用所选文件夹名创建**，也可以另填名称。文件夹名不合法时须手填，重名会重问。
 
-**配置 Git 过滤器**　整文件暂存时将独占行 `[toc]` 生成折叠目录，检出或拉取写入文件时还原标签。两个方向都按本地标签形态更新前言已有的「当前总行数」。已配置时，仅输入大写 `YES` 才覆盖本工具配置，直接回车取消。单独配置不建仓、不暂存、不提交、不推送。未建仓时只预置，自己执行 `git init` 后、第一次 `git add` 前再选一次该菜单。两项带本地初始化的右键操作会在首次暂存前按需启用过滤器。[生效范围与核验](./.项目相关报告/右键真实目标资产盘点.md#git-filter) · [Windows 过滤器安装包](./WindowsOS@Extension/Dist/JobsGitFilter-Windows.zip)
+**配置 Git 过滤器**　整文件暂存时将独占行 `[toc]` 生成折叠目录，检出或拉取写入文件时还原标签。两个方向都按本地标签形态更新前言已有的「当前总行数」。已有配置时，直接回车取消。输入大写 `YES` 可更新本工具的配置并升级已识别的旧版转换器。遇到未知版本或配置冲突时停止。单独配置不建仓、不暂存、不提交、不推送。未建仓时只预置，自己执行 `git init` 后、第一次 `git add` 前再选一次该菜单。两项带本地初始化的右键操作会在首次暂存前按需启用过滤器。[生效范围与核验](./.项目相关报告/右键真实目标资产盘点.md#git-filter) · [Windows 过滤器安装包](./WindowsOS@Extension/Dist/JobsGitFilter-Windows.zip)
 
 **推送失败时**，直接回车重试一次。再次失败仍可回车，不限次数。输入任意字符再回车、按 `Ctrl+C` 或结束输入即可停止。每次推送前复核仓库、原提交、分支和目标地址，发生变化立即停止。重试不会重复建仓、暂存、提交或强推。「仅push」查询分支失败时，回车只重试查询。
 
 **推送成功后**，如果能确定唯一的仓库网页，终端会询问是否打开远端。此时按回车才打开浏览器，输入任意字符（含空格）后回车跳过。作出选择后，无需再按回车结束。未推送、推送失败或取消时不打开。本地路径、文件地址和多个推送目标等无法确定唯一网页的情况会提示并跳过。
 
-三处推送都区分文件检查、对象上传和远端确认，显示 Git 报告的累计量及速率。连接中断时先核对远端分支，再决定是否重试。[目标判断与验证](./.项目相关报告/右键真实目标资产盘点.md#git-init) · [终端进度与排查](./.项目相关报告/右键脚本终端输出资产盘点.md#git-push-progress) · [Windows 四项安装包](./WindowsOS@Extension/Dist/JobsGitMenus-Windows.zip)
+五处推送都区分文件检查、对象上传和远端确认，显示 Git 报告的累计量及速率。连接中断时先核对远端分支，再决定是否重试。[目标判断与验证](./.项目相关报告/右键真实目标资产盘点.md#git-init) · [终端进度与排查](./.项目相关报告/右键脚本终端输出资产盘点.md#git-push-progress) · [Windows 四项安装包](./WindowsOS@Extension/Dist/JobsGitMenus-Windows.zip)
 
 ### 1.3、<span id="项目模拟器与文件工具">项目模拟器与文件工具</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -230,7 +288,7 @@ macOS 可选 Android、iOS、macOS、Web、HarmonyOS 和 WindowsOS。Windows 可
 | [macOS](./MacOS@Extension/管理面板/README.md) | [JobsFinderManager.app](./MacOS@Extension/管理面板/JobsFinderManager.app) | [Xcode](./MacOS@Extension/管理面板/JobsFinderManager.xcodeproj) | [Swift / AppKit](./MacOS@Extension/管理面板/SelectFinderExtensionFeatures.swift) |
 | [Windows](./WindowsOS@Extension/管理面板/README.md) | [JobsExplorerManager.exe](./WindowsOS@Extension/管理面板/JobsExplorerManager.exe) | [Visual Studio](./WindowsOS@Extension/管理面板/JobsExplorerManager.csproj) | [C# 宿主](./WindowsOS@Extension/管理面板/Program.cs) · [WinForms 面板](./WindowsOS@Extension/管理面板/Scripts/Installer.psm1) |
 
-**双端管理面板**　点击截图查看原图。Windows 图为新版面板实拍，194 个安装项均已显示图标。
+**双端管理面板**　点击截图查看原图。Git 操作可在各自面板逐项勾选，安装与更新不会替你提交或推送。
 
 | 操作 | **macOS · Finder** | **Windows · 资源管理器** |
 | --- | --- | --- |
@@ -239,6 +297,7 @@ macOS 可选 Android、iOS、macOS、Web、HarmonyOS 和 WindowsOS。Windows 可
 
 - `./MacOS@Extension/`：<u>[**Swift**](https://www.swift.org/)</u> 宿主 App、Finder Sync Extension 与原生 zsh 工具；[【MacOS】🧩管理Finder扩展.command](./MacOS@Extension/【MacOS】🧩管理Finder扩展.command)直接位于该仓根。
 - `./WindowsOS@Extension/`：[**PowerShell**](https://learn.microsoft.com/powershell/) 业务、用户级注册表菜单与独立功能包；[【Windows】🧩管理资源管理器扩展.cmd](./WindowsOS@Extension/【Windows】🧩管理资源管理器扩展.cmd)提供组合面板。
+- [Windows 日常 Git 六项安装包](./WindowsOS@Extension/Dist/JobsGitOperations-Windows.zip)包含四项暂存与提交操作，以及打开和复制远程地址。解压后双击所需功能目录里的 `Manage.cmd`。
 - [Windows Git 四项安装包](./WindowsOS@Extension/Dist/JobsGitMenus-Windows.zip)解压后，在所需功能目录双击 `Manage.cmd`，可分别安装、更新或卸载。Windows 11 在「显示更多选项」中查看。安装时使用本机 MSVC 与 Windows SDK 编译菜单，ARM64 设备需配备对应的 ARM64 编译工具。
 - 一级功能目录保留平台前缀，后接本端安装面板的中文功能名，省略前导装饰图标，路径分隔符用全角字符。功能标识、工程名与注册标识保持独立。各包自带管理入口与 README，说明安装 / 更新和卸载、显示条件、业务动作、依赖、确认、输出与风险；管理脚本与功能 README 平级，不额外包装同名目录。原本支持整体复制的独立功能包继续可单独使用。
 

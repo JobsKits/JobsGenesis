@@ -42,16 +42,30 @@ const payload = blobs.get('WorkflowData.js').toString().trim()
 const prefix = 'window.extensionWorkflows = '
 assert(payload.startsWith(prefix) && payload.endsWith(';'), 'Unexpected workflow data')
 const flows = JSON.parse(payload.slice(prefix.length,-1))
-for (const [os,total,groups] of [['MacOS',221,18],['WindowsOS',194,22]]) {
+for (const [os,total,groups] of [['MacOS',224,18],['WindowsOS',197,22]]) {
   const entries = flows[os]
   assert.equal(entries.length,total,os+' workflow count differs from the installation panel')
   assert.equal(new Set(entries.map(entry=>entry.id)).size,total,os+' duplicate workflow ID')
   assert.equal(new Set(entries.map(entry=>entry.group)).size,groups,os+' missing groups')
-  for (const {id,group,name,steps,source,decision,failure} of entries) {
+  for (const {id,group,name,steps,source,decision,failure,next} of entries) {
     assert([id,group,name,source].every(s=>typeof s==='string' && s.trim()),os)
     assert(!source.startsWith('/') && !source.split('/').includes('..') && !source.includes(':'),id)
     assert(Array.isArray(steps) && steps.length>=3 && steps.every(step=>typeof step==='string' && step.trim()),id)
     assert.equal(Boolean(decision),Boolean(failure),id)
+    if (next !== undefined) {
+      assert(!decision && Array.isArray(next) && next.length===steps.length,id)
+      const reachable = new Set([0])
+      for (const i of reachable) {
+        const edge = next[i]
+        if (typeof edge==='boolean') continue
+        if (Array.isArray(edge)) assert.equal(edge.length,2,id)
+        for (const target of [edge].flat()) {
+          assert(Number.isInteger(target) && target>=0 && target<steps.length,id)
+          reachable.add(target)
+        }
+      }
+      assert(reachable.size===steps.length && next.includes(true) && next.includes(false),id)
+    }
   }
 }
 for (const [tag] of html.matchAll(/<a\b[^>]*\shref="(?:https?:)?\/\/[^"]+"[^>]*>/gi)) {

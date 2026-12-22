@@ -7,8 +7,18 @@ header{position:sticky;top:0;z-index:6;border-bottom:1px solid var(--line);backg
 #sections a:hover,.repository:hover,#sections [aria-current]{color:var(--tone)}
 #sections [aria-current]{box-shadow:inset 0 -3px var(--tone)}
 .nav-toggle{display:none}
-#tools .chip{scroll-margin-top:92px}
-.jump{position:fixed;z-index:5;right:max(12px,env(safe-area-inset-right));top:calc(var(--nav-height) + 12px);display:grid;gap:8px}
+/* 每个标题受所属正文约束，子分组进入时上一个标题随本组移走。 */
+:is(.directory-content,.guide-content,#languages)>.bar,#manager h3,#flow-heading{
+  position:sticky;top:var(--nav-height);z-index:3;background:var(--bg);padding-block:9px;margin-top:-9px
+}
+#tools .chip,#mac-package,#win-package,#packages,main :focus-visible{scroll-margin-top:92px}
+@media(max-width:570px){
+  :is(.directory-content,.guide-content,#languages)>.bar{display:contents}
+  :is(.directory-content,.guide-content,#languages)>.bar>:is(h2,h3){
+    position:sticky;top:var(--nav-height);z-index:3;background:var(--bg);padding-block:9px;margin-top:-9px
+  }
+}
+.jump{position:fixed;z-index:5;right:max(12px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:grid;gap:8px}
 .jump a.control{width:44px;height:44px;border-color:var(--surface);background:var(--button);color:var(--on);box-shadow:0 2px 10px #14203130;backdrop-filter:none}
 .jump a.control:hover{background:var(--tone);color:var(--bg)}
 @media(max-width:1240px){
@@ -25,8 +35,9 @@ header{position:sticky;top:0;z-index:6;border-bottom:1px solid var(--line);backg
   .masthead .mark{width:29px;height:29px;font-size:14px}
   .masthead .marks{gap:6px}
   .masthead .control{width:36px;height:36px}
-  .jump{right:6px}
+  .jump{right:max(6px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}
   .jump a.control{width:36px;height:36px}
+  .jump a::before{content:"";position:absolute;inset:-4px}
 }
 @media print{header,.jump{display:none}}
 
@@ -55,7 +66,7 @@ header{position:sticky;top:0;z-index:6;border-bottom:1px solid var(--line);backg
 .flow-stats{justify-content:space-between;color:var(--muted);padding:16px 20px;font-size:14px;border-bottom:1px solid var(--line)}
 #flow-count{color:var(--tone)}
 .picker-select{display:none}
-#flow-list{overflow:auto;overscroll-behavior:contain;padding:8px;flex:1 0 0;min-height:0;scrollbar-width:thin}
+#flow-list{overflow:auto;overscroll-behavior:contain;scroll-padding-top:5rem;padding:0 8px 8px;flex:1 0 0;min-height:0;scrollbar-width:thin}
 #flow-list button{display:block;width:100%;text-align:left;border-radius:9px;padding:11px 12px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 #flow-list button:focus-visible{outline-offset:-3px}
 #flow-list button:hover{background:var(--bg)}
@@ -116,10 +127,11 @@ html:has(#flow-dialog[open]){overflow:hidden}
 #flow-groups button{display:block;width:100%;font-size:14px;line-height:1.5;text-align:left;overflow-wrap:anywhere;min-height:40px;border-radius:8px;padding:6px 10px}
 #flow-groups button:hover{background:var(--glow);color:var(--tone)}
 #flow-list h4{
+  position:sticky;top:0;
   margin:0 0 4px;padding:9px 12px;border-radius:7px;background:#e2ecfa;color:#213f68;
   font-size:15px;font-weight:750;line-height:1.45;overflow-wrap:anywhere
 }
-#flow-list h4:not(:first-child){margin-top:10px}
+#flow-list>div+div{margin-top:10px}
 :root[data-dark] #flow-list h4{background:#293e5c;color:#d4e7ff}
 #flow-picker optgroup{font-weight:750;color:var(--text);background:var(--surface)}
 @media(max-width:1240px){
